@@ -5,7 +5,7 @@ LangChain tools for [Call402](https://call402.dev), the pay-per-call API by Stea
 ## Install
 
 ```bash
-pip install "git+https://github.com/steadyscrape/call402-wrappers.git#subdirectory=langchain-call402"
+pip install langchain-call402
 pip install "x402[evm]==2.29.0"                                  # only if you want the tool to pay
 ```
 

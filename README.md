@@ -4,8 +4,8 @@ Thin Python wrappers so [LangChain](https://www.langchain.com/) and [CrewAI](htt
 
 | Package | Install |
 |---|---|
-| [`langchain-call402`](./langchain-call402) | `pip install "git+https://github.com/steadyscrape/call402-wrappers.git#subdirectory=langchain-call402"` |
-| [`crewai-call402`](./crewai-call402) | `pip install "git+https://github.com/steadyscrape/call402-wrappers.git#subdirectory=crewai-call402"` |
+| [`langchain-call402`](./langchain-call402) | `pip install langchain-call402` |
+| [`crewai-call402`](./crewai-call402) | `pip install crewai-call402` |
 
 Each README has a worked example. A one-file skill for coding agents (Claude Code, Cursor, Codex, and similar) is in [`SKILL.md`](./SKILL.md); drop it into the agent's skills folder to teach it how to pay and call the 19 tools. Prices are the live Call402 prices. See https://call402.dev and https://api.call402.dev/v1/pricing.
 
