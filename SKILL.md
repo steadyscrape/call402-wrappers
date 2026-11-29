@@ -172,7 +172,7 @@ Only run step 3 when the caller has approved spending their USDC. A successful r
 ## LangChain / CrewAI shortcut
 
 ```bash
-pip install "git+https://github.com/steadyscrape/call402-wrappers.git#subdirectory=langchain-call402"
+pip install langchain-call402
 # or: ...#subdirectory=crewai-call402
 pip install "x402[evm]==2.29.0"   # only if the tool should pay
 ```
