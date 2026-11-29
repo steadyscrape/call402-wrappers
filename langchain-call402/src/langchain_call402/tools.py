@@ -49,7 +49,7 @@ def get_call402_tools(
     handle_errors: bool = False,
     client: Optional[Call402Client] = None,
 ) -> List[BaseTool]:
-    """Return LangChain tools for the Call402 tools (all 17 by default).
+    """Return LangChain tools for the Call402 tools (all 19 by default).
 
     payment_signer: your own x402 signer (see README). Without one, a call raises
       Call402ToolException carrying the 402 PaymentRequired; nothing is charged.

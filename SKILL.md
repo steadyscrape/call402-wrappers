@@ -5,7 +5,8 @@ description: >
   you need company jobs or profiles, hiring summaries, UK company records,
   keyword suggestions, SEO audits, domain expiry, SEC Form D filings, job
   search, PDF-to-markdown, patent search, website screenshots, product prices,
-  or KeyLedger STR / guest-message / content-calendar / welcome-book tools.
+  KeyLedger STR / guest-message / content-calendar / welcome-book tools,
+  prediction-market odds, or remote jobs.
 ---
 
 # Call402 agent skill
@@ -33,7 +34,7 @@ The table below is a snapshot from those endpoints on 2026-11-29. If it disagree
 
 - Rail: x402 v2, scheme `exact`, settled through the PayAI facilitator (`https://facilitator.payai.network`).
 - Asset: USDC on Base mainnet (`eip155:8453`). This is not a testnet (`testnet` is `false` on `/v1/pricing`).
-- Amounts are USDC atomic units (6 decimals). `10000` = $0.01. `20000` = $0.02.
+- Amounts are USDC atomic units (6 decimals). `10000` = $0.01. `20000` = $0.02. `30000` = $0.03.
 - The caller supplies their own signer / Base wallet that holds a little USDC. Never put a private key in this file, in a skill, or in a repo.
 - Flow:
   1. `POST https://api.call402.dev{route}` with a JSON body.
@@ -52,7 +53,7 @@ Live values from `/v1/pricing` on 2026-11-29 (re-check before paying):
 
 Python packages in this repo (`langchain-call402`, `crewai-call402`) wrap the same REST routes and the same x402 flow. They also hold no keys. Use them if the agent is already in LangChain or CrewAI; otherwise raw HTTP is enough.
 
-## The 17 tools
+## The 19 tools
 
 Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-29. Refresh those URLs for current prices and full input schemas.
 
@@ -75,6 +76,8 @@ Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-29. Refresh those
 | `guest_message_script` | `POST /v1/guest-message-script` | $0.01 | `situation`, `script` (1–32), or `section` (`BEFORE THEY BOOK`, `AFTER THEY BOOK`, `DURING THE STAY`, `CHECK-OUT & AFTER`). Optional: `placeholders`, `max_results` (1–10). No match = empty, not charged. |
 | `content_calendar` | `POST /v1/content-calendar` | $0.02 | `start_date` (`YYYY-MM-DD`). Optional: `town` or `market`, `placeholders`. Fixed 90-day plan; no AI generation. |
 | `welcome_book` | `POST /v1/welcome-book` | $0.01 | Optional property fields (`property_name`, `area_name`, `town_region`, `host_name`, `host_phone`, `host_email`, `address`, `wifi_network`, `wifi_password`, `checkout_time`, `emergency_number`) and `placeholders`. Cabin & lake house edition; unfilled `[brackets]` are left intact. |
+| `prediction_markets` | `POST /v1/prediction-markets` | $0.01 | Search by `query`, `category`, `event`, or up to 5 `markets` (link, slug, or id). Optional: `include_closed`, `min_volume`, `closing_within_days`, `sort`, `limit` (1–10, default 5). Up to 10 markets per call. |
+| `remote_jobs` | `POST /v1/remote-jobs` | $0.03 | `keywords` (array, 1–2 job-title phrases of at least two words), e.g. `["data engineer"]`. Optional: `exclude_keywords`, `worker_countries`, `regions`, `worker_timezone`, `max_timezone_diff_hours`, `remote_types`, `seniority`, `job_categories`, `posted_within_days` (1–90), `salary_only`, `include_unspecified_eligibility`, `limit` (1–10, default 5). |
 
 ## Worked example: domain expiry (unpaid, then paid)
 

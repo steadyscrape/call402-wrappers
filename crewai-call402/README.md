@@ -58,7 +58,7 @@ print(Crew(agents=[analyst], tasks=[task]).kickoff())   # $0.01 + $0.02 if both 
 
 Each tool's `args_schema` is a Pydantic model built from the tool's live JSON `inputSchema`. `tool.run(...)` returns the JSON result as a string. Without a signer, `run` raises `Call402PaymentRequired` (`.status == 402`, `.charged is False`, `.payment_required` holds the requirements). Other non-2xx answers raise `Call402Error`.
 
-## The 17 tools
+## The 19 tools
 
 Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-29. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
@@ -81,6 +81,8 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-29. Th
 | `guest_message_script` | Guest Message Script (Guest Message Library, KeyLedgerDesigns) | `POST /v1/guest-message-script` | $0.01 |
 | `content_calendar` | 90-Day Content Calendar (Realtor 90-Day Content System, KeyLedgerDesigns) | `POST /v1/content-calendar` | $0.02 |
 | `welcome_book` | Welcome Book Sections — Cabin & Lake House edition (KeyLedgerDesigns) | `POST /v1/welcome-book` | $0.01 |
+| `prediction_markets` | Polymarket prediction market odds | `POST /v1/prediction-markets` | $0.01 |
+| `remote_jobs` | Remote jobs by title and worker location | `POST /v1/remote-jobs` | $0.03 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

@@ -39,7 +39,7 @@ def pay(payment_required: dict) -> str:
 ```python
 from langchain_call402 import get_call402_tools, Call402ToolException
 
-tools = get_call402_tools(payment_signer=pay)           # all 17; or include=["domain_expiry"]
+tools = get_call402_tools(payment_signer=pay)           # all 19; or include=["domain_expiry"]
 domain_expiry = next(t for t in tools if t.name == "domain_expiry")
 print(domain_expiry.invoke({"domain": "example.com"}))  # $0.01 if a result comes back
 
@@ -55,7 +55,7 @@ except Call402ToolException as e:
 # agent should see the 402/400 text as the tool result instead of an exception.
 ```
 
-## The 17 tools
+## The 19 tools
 
 Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-29. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
@@ -78,6 +78,8 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-29. Th
 | `guest_message_script` | Guest Message Script (Guest Message Library, KeyLedgerDesigns) | `POST /v1/guest-message-script` | $0.01 |
 | `content_calendar` | 90-Day Content Calendar (Realtor 90-Day Content System, KeyLedgerDesigns) | `POST /v1/content-calendar` | $0.02 |
 | `welcome_book` | Welcome Book Sections — Cabin & Lake House edition (KeyLedgerDesigns) | `POST /v1/welcome-book` | $0.01 |
+| `prediction_markets` | Polymarket prediction market odds | `POST /v1/prediction-markets` | $0.01 |
+| `remote_jobs` | Remote jobs by title and worker location | `POST /v1/remote-jobs` | $0.03 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

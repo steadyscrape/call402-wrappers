@@ -1,6 +1,6 @@
 {
  "source": "https://api.call402.dev/v1/tools + /v1/pricing",
- "snapshot_at": "2026-11-29T11:22Z",
+ "snapshot_at": "2026-11-29T13:43Z",
  "tools": [
   {
    "name": "company_jobs",
@@ -693,6 +693,216 @@
    },
    "route": "/v1/welcome-book",
    "price_usd": "0.010000"
+  },
+  {
+   "name": "prediction_markets",
+   "title": "Polymarket prediction market odds",
+   "description": "Current Polymarket odds from the official public market data: question, every outcome with its price (0-1 = implied probability), leading outcome, bid/ask and spread, 24h and 1w price change, volume, liquidity, open interest, status, close date and result. Search by keywords, browse a category, read one event, or look up up to 5 markets by link, slug or id. Up to 10 markets per call. Flat price per successful call. Not affiliated with Polymarket; not for capital-markets firms or data redistribution. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Keywords to search market questions, e.g. \"fed rates\" or \"bitcoin 150k\"."
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "politics",
+       "elections",
+       "economy",
+       "finance",
+       "companies",
+       "crypto",
+       "sports",
+       "esports",
+       "geopolitics",
+       "tech",
+       "science",
+       "culture",
+       "weather"
+      ],
+      "description": "Browse a category, or narrow a query."
+     },
+     "event": {
+      "type": "string",
+      "description": "One event link or slug, e.g. https://polymarket.com/event/fed-decision-in-december."
+     },
+     "markets": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Up to 5 market links, slugs, numeric ids or 0x condition ids."
+     },
+     "include_closed": {
+      "type": "boolean",
+      "description": "Also return closed / resolved markets (query or category only)."
+     },
+     "min_volume": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Minimum lifetime volume in USD."
+     },
+     "closing_within_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3650
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "volume",
+       "volume24h",
+       "liquidity",
+       "closingSoon",
+       "newest"
+      ],
+      "description": "Default volume."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Markets to return (default 5)."
+     }
+    }
+   },
+   "route": "/v1/prediction-markets",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "remote_jobs",
+   "title": "Remote jobs by title and worker location",
+   "description": "Remote-only open roles straight from employer career sites (Greenhouse, Lever, Ashby, Workable and more), matched on 1-2 job-title phrases of at least two words (e.g. \"data engineer\"). Filter by the countries or regions the hire may live in, a worker timezone, seniority, job category, posting age or published salary. Returns title, company, remote type and scope, eligible countries and regions, seniority, category, employment type, salary when published, posting date and job URL. Up to 10 jobs per call. Flat price per successful call. Price: $0.03 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 2,
+      "description": "1-2 job-title phrases, each at least two words, e.g. [\"data engineer\"]."
+     },
+     "exclude_keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5
+     },
+     "worker_countries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "ISO country codes the worker lives in, e.g. [\"US\"], or \"EU\"."
+     },
+     "regions": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "North America",
+        "Latin America",
+        "Europe",
+        "Middle East & Africa",
+        "Asia Pacific"
+       ]
+      },
+      "maxItems": 5
+     },
+     "worker_timezone": {
+      "type": "string",
+      "description": "e.g. UTC-5 or Europe/Berlin."
+     },
+     "max_timezone_diff_hours": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 12
+     },
+     "remote_types": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "FULLY_REMOTE",
+        "REMOTE_OPTIONAL",
+        "HYBRID"
+       ]
+      },
+      "description": "Default FULLY_REMOTE and REMOTE_OPTIONAL."
+     },
+     "seniority": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "INTERN",
+        "ENTRY",
+        "MID",
+        "SENIOR",
+        "LEAD",
+        "MANAGER",
+        "DIRECTOR",
+        "EXECUTIVE"
+       ]
+      }
+     },
+     "job_categories": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "Product",
+        "Data & AI",
+        "Engineering",
+        "IT & Security",
+        "Design",
+        "Sales",
+        "Marketing",
+        "Customer Success & Support",
+        "Finance & Accounting",
+        "People & HR",
+        "Legal & Compliance",
+        "Healthcare",
+        "Education",
+        "Operations",
+        "Writing & Content",
+        "Other"
+       ]
+      }
+     },
+     "posted_within_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+     },
+     "salary_only": {
+      "type": "boolean"
+     },
+     "include_unspecified_eligibility": {
+      "type": "boolean",
+      "description": "With a country/region filter, also keep remote jobs that do not say where the hire may live."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Jobs to return (default 5)."
+     }
+    },
+    "required": [
+     "keywords"
+    ]
+   },
+   "route": "/v1/remote-jobs",
+   "price_usd": "0.030000"
   }
  ]
 }
