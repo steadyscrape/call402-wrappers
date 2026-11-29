@@ -1,0 +1,698 @@
+{
+ "source": "https://api.call402.dev/v1/tools + /v1/pricing",
+ "snapshot_at": "2026-11-29T11:22Z",
+ "tools": [
+  {
+   "name": "company_jobs",
+   "title": "Open jobs at a company",
+   "description": "Current open roles from one company career board, read live: title, department, location, remote flag, employment type, salary when published, posting date and job URL. Give a board URL (https://job-boards.greenhouse.io/acme, https://jobs.lever.co/acme) or platform:slug (greenhouse:acme). Flat price per successful call; capped board count and result count. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "companies": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 1,
+      "description": "One career board URL or platform:slug (cap: JOBS_MAX_BOARDS)."
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "description": "Optional: keep jobs whose title contains any of these."
+     },
+     "locations": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "description": "Optional: city, region or country names or ISO codes."
+     },
+     "remote_only": {
+      "type": "boolean"
+     },
+     "posted_within_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "description": "Jobs to return (default 20, cap JOBS_MAX_RESULTS)."
+     },
+     "include_descriptions": {
+      "type": "boolean",
+      "description": "Include the first 1,500 characters of each description."
+     }
+    },
+    "required": [
+     "companies"
+    ]
+   },
+   "route": "/v1/jobs",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "company_profile",
+   "title": "Company profile from its website",
+   "description": "Reads one company website (homepage plus about/contact pages) and returns company and legal name, description, industry guess, published address, founded year, stated employee count, logo, company social pages and detected website technologies. Company-level facts only: no email addresses or phone numbers. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "One company domain or website URL, e.g. example.com."
+     },
+     "pages_per_domain": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "1 = homepage only; 3 = + about and contact (default)."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "route": "/v1/company-profile",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "hiring_summary",
+   "title": "Company hiring summary",
+   "description": "Hiring activity of one company from its public career board: open roles, roles posted in the last 7/30/90 days, trend, top functions, departments, locations, seniority and remote mix, and the newest roles with links. Give a company name, domain or career board URL. Flat price per successful call. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "company": {
+      "type": "string",
+      "description": "Company name, domain or career board URL."
+     },
+     "recent_roles": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "description": "Newest roles to list (default 5)."
+     }
+    },
+    "required": [
+     "company"
+    ]
+   },
+   "route": "/v1/hiring-summary",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "uk_company",
+   "title": "UK company record (Companies House)",
+   "description": "One UK company from the public Companies House register: name, number, status, company type, incorporation and dissolution dates, SIC codes, registered office town and postcode district, accounts and confirmation statement dates, and previous names. Give a company number (00445790, SC123456) or a company name (best match). Company facts only: no officers or personal details. Flat price per company found. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "company_number": {
+      "type": "string",
+      "description": "UK company number, e.g. 00445790 or SC123456."
+     },
+     "name": {
+      "type": "string",
+      "description": "Company name to search; the best match is returned."
+     }
+    }
+   },
+   "route": "/v1/uk-company",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "keyword_suggestions",
+   "title": "Keyword suggestions (autocomplete)",
+   "description": "Autocomplete keyword suggestions for one seed keyword from Google, YouTube, Google Shopping or Amazon, with an optional a-z expansion (seed + 26 letters). Returns each suggestion with the query that produced it, its position and word count. One seed and one platform per call, up to 200 suggestions. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "keyword": {
+      "type": "string",
+      "description": "One seed keyword, e.g. running shoes."
+     },
+     "platform": {
+      "type": "string",
+      "enum": [
+       "google",
+       "youtube",
+       "google-shopping",
+       "amazon"
+      ],
+      "description": "Default google."
+     },
+     "expand": {
+      "type": "boolean",
+      "description": "Also query seed + a..z (default true)."
+     },
+     "country": {
+      "type": "string",
+      "description": "Two-letter country code (default us)."
+     },
+     "language": {
+      "type": "string",
+      "description": "Language code (default en)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 200,
+      "description": "Suggestions to return (default 100)."
+     }
+    },
+    "required": [
+     "keyword"
+    ]
+   },
+   "route": "/v1/keyword-suggestions",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "seo_audit",
+   "title": "Technical SEO audit of a page",
+   "description": "Technical SEO check of one public web page: HTTP status, redirects, response time, title and meta description, H1, canonical, robots meta and X-Robots-Tag, indexability, hreflang, structured data types and errors, word count, images missing alt text, internal and external links, Open Graph and Twitter cards, plus a plain list of issues. One URL per call. Flat price per page audited. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "One public page URL, e.g. https://example.com/pricing."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/seo-audit",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "domain_expiry",
+   "title": "Domain expiry and registration (RDAP)",
+   "description": "Registration facts for one domain from the official RDAP registry data: registered or not, registration date, expiry date and days left, last change, registrar, status codes, nameservers and DNSSEC. No registrant contact details. One domain per call. Flat price per registered domain checked. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "One domain, e.g. example.com."
+     }
+    },
+    "required": [
+     "domain"
+    ]
+   },
+   "route": "/v1/domain-expiry",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "form_d_filings",
+   "title": "SEC Form D funding rounds",
+   "description": "Regulation D funding-round filings (SEC Form D) from SEC EDGAR: issuer, industry, state, amount offered and sold, investor count, date of first sale, exemptions and filing link. Give a company SEC CIK for its Form D history, or leave it out for the newest EDGAR business day. Pooled funds and SPVs are left out. Up to 10 filings per lookup. No related persons or contact details. Flat price per successful lookup. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cik": {
+      "type": "string",
+      "description": "Optional SEC CIK of one company (up to 10 digits). Omit for the newest filing day."
+     },
+     "include_amendments": {
+      "type": "boolean",
+      "description": "Include D/A amendments (default false)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Filings to return (default 10)."
+     }
+    }
+   },
+   "route": "/v1/form-d-filings",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "job_search",
+   "title": "Job search across career sites",
+   "description": "Searches open roles across thousands of company career sites (Greenhouse, Lever, Ashby, Workday and more) by title keywords, with optional country, location, remote and posting-age filters. Returns title, company, department, location, remote flag, employment type, salary when published, posting date and job URL, newest first. Up to 25 jobs per search. Flat price per successful search. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Title keywords, e.g. [\"data engineer\"]."
+     },
+     "countries": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Optional ISO country codes, e.g. [\"US\", \"CA\"]."
+     },
+     "locations": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Optional city or region names."
+     },
+     "remote_only": {
+      "type": "boolean"
+     },
+     "posted_within_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 25,
+      "description": "Jobs to return (default 20)."
+     }
+    },
+    "required": [
+     "keywords"
+    ]
+   },
+   "route": "/v1/job-search",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "pdf_to_markdown",
+   "title": "PDF text to markdown",
+   "description": "Extracts the text of one digital PDF from a public URL and returns it as markdown (headings, lists, paragraphs) or plain text, with page count. Text PDFs only: no OCR, so scanned image PDFs come back empty and are not charged. Up to 25 MB and 200 pages; returned text is capped at 300,000 characters. Flat price per PDF converted. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Direct public URL of one PDF file."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "markdown",
+       "text"
+      ],
+      "description": "Default markdown."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/pdf-to-markdown",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "patent_search",
+   "title": "Google Patents search and details",
+   "description": "Searches Google Patents by keywords (optional assignee, country, date and status filters) and returns up to 10 patents with number, title, snippet, assignee, dates and PDF link; or, given one patent number, returns its details: abstract, first claim, claim count, legal status, expected expiry, assignees, CPC classes, citation counts and event timeline. One search or one patent per call. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Search keywords, e.g. solar panel cleaning robot."
+     },
+     "patent_number": {
+      "type": "string",
+      "description": "One publication number for details instead of a search, e.g. US9876543B2."
+     },
+     "assignee": {
+      "type": "string",
+      "description": "Optional assignee (company) filter for searches."
+     },
+     "country": {
+      "type": "string",
+      "description": "Optional two-letter patent office, e.g. US, EP, WO."
+     },
+     "after": {
+      "type": "string",
+      "description": "Optional priority date from, YYYY-MM-DD."
+     },
+     "before": {
+      "type": "string",
+      "description": "Optional priority date to, YYYY-MM-DD."
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "GRANT",
+       "APPLICATION"
+      ]
+     },
+     "sort": {
+      "type": "string",
+      "enum": [
+       "relevance",
+       "new",
+       "old"
+      ]
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Search results (default 10)."
+     }
+    }
+   },
+   "route": "/v1/patents",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "website_screenshot",
+   "title": "Website screenshot",
+   "description": "Takes a PNG screenshot of one public web page in a desktop (1280x800) or mobile (390x844) viewport and returns the image as base64 with its SHA-256 hash, final URL, HTTP status and capture time. One URL and one viewport per call. Failed or blocked captures are not charged. Flat price per page captured. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "One public page URL, e.g. https://example.com/."
+     },
+     "viewport": {
+      "type": "string",
+      "enum": [
+       "desktop",
+       "mobile"
+      ],
+      "description": "Default desktop."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/screenshot",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "product_price",
+   "title": "Product price and stock check",
+   "description": "Reads one public product page and returns its current price, currency, variant price range, in-stock flag and availability, plus title, brand, SKU, GTIN, MPN, rating, review count and image, from the store's own product data. Works best on Shopify, DTC and other stores that publish schema.org product data; some large retailers block automated checks and those come back free. One product URL per call. Flat price per product checked. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "One public product page URL."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/product-price",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "str_profit_calculator",
+   "title": "STR Profit Calculator (STR Profit Tracker, KeyLedgerDesigns)",
+   "description": "Deterministic spreadsheet math from the STR Profit Tracker workbook. Send up to 5 properties, platform fee %s, the year, bookings and expenses; get back the Dashboard the workbook formulas produce: per-property bookings, nights, gross, platform fees, host payout, expenses, net profit, occupancy (nights / 365), ADR and RevPAR, plus the monthly P&L for the year. No AI, no external data. Caps: 5 properties, 200 bookings, 300 expenses per call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "properties": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Up to 5 property names (Settings)."
+     },
+     "platform_fees": {
+      "type": "object",
+      "description": "Fee as a fraction of gross per platform: Airbnb, Vrbo, Booking.com, Direct, Other. Defaults to the example workbook (0.03, 0.05, 0.15, 0, 0).",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "year": {
+      "type": "integer",
+      "description": "Year the monthly P&L covers."
+     },
+     "bookings": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "properties": {
+        "check_in": {
+         "type": "string",
+         "description": "YYYY-MM-DD"
+        },
+        "check_out": {
+         "type": "string",
+         "description": "YYYY-MM-DD"
+        },
+        "property": {
+         "type": "string"
+        },
+        "platform": {
+         "type": "string",
+         "enum": [
+          "Airbnb",
+          "Vrbo",
+          "Booking.com",
+          "Direct",
+          "Other"
+         ]
+        },
+        "guests": {
+         "type": "integer"
+        },
+        "gross": {
+         "type": "number",
+         "description": "Gross booking ($)"
+        },
+        "cleaning_fee": {
+         "type": "number",
+         "description": "Cleaning fee charged ($), recorded only (the workbook does not use it in any total)"
+        },
+        "notes": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "check_in",
+        "check_out",
+        "property",
+        "gross"
+       ]
+      }
+     },
+     "expenses": {
+      "type": "array",
+      "maxItems": 300,
+      "items": {
+       "type": "object",
+       "properties": {
+        "date": {
+         "type": "string",
+         "description": "YYYY-MM-DD"
+        },
+        "property": {
+         "type": "string"
+        },
+        "category": {
+         "type": "string",
+         "enum": [
+          "Cleaning",
+          "Supplies",
+          "Repairs & Maintenance",
+          "Utilities",
+          "Mortgage/Rent",
+          "Insurance",
+          "Management",
+          "Marketing",
+          "Furnishings",
+          "Taxes & Licences",
+          "Other"
+         ]
+        },
+        "description": {
+         "type": "string"
+        },
+        "amount": {
+         "type": "number"
+        }
+       },
+       "required": [
+        "date",
+        "amount"
+       ]
+      }
+     }
+    },
+    "required": [
+     "properties",
+     "year"
+    ]
+   },
+   "route": "/v1/str-profit-calculator",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "guest_message_script",
+   "title": "Guest Message Script (Guest Message Library, KeyLedgerDesigns)",
+   "description": "Returns the matching ready-written short-term-rental guest message from a fixed library of 32 scripts in 4 sections (before they book, after they book, during the stay, check-out & after). Name a scenario (script number, section or a few words) and optionally the [bracket] values; the script comes back filled where values were supplied, other [brackets] left intact. No AI. No match = empty result, not charged. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "situation": {
+      "type": "string",
+      "description": "A few words describing the scenario or a script name, e.g. \"early check-in request\" or \"noise complaint\"."
+     },
+     "script": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32,
+      "description": "Script number 1-32 (exact pick)."
+     },
+     "section": {
+      "type": "string",
+      "enum": [
+       "BEFORE THEY BOOK",
+       "AFTER THEY BOOK",
+       "DURING THE STAY",
+       "CHECK-OUT & AFTER"
+      ],
+      "description": "Limit to one section, or return a whole section when no situation is given."
+     },
+     "placeholders": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Values for [bracket] placeholders, e.g. {\"Guest first name\": \"Sam\", \"Property name\": \"Casa Azul\"}."
+     },
+     "max_results": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Most scripts to return (default 3; a whole section returns up to 10)."
+     }
+    }
+   },
+   "route": "/v1/guest-message-script",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "content_calendar",
+   "title": "90-Day Content Calendar (Realtor 90-Day Content System, KeyLedgerDesigns)",
+   "description": "Fixed pre-written 90-day social plan for real-estate agents: 65 posts (13 weeks, Mon-Fri pillars Market, Local Love, Listing, Education, Personal) plus 15 caption templates. Send a start date and optionally your town/market; get every post dated from that start date with the [bracket] placeholders swapped for your values. No AI generation, no new posts, no external data. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "description": "YYYY-MM-DD. Week 1 starts on this date if it is a Monday, otherwise on the next Monday."
+     },
+     "town": {
+      "type": "string",
+      "description": "Your town / market; fills every [town] placeholder."
+     },
+     "market": {
+      "type": "string",
+      "description": "Alias for town."
+     },
+     "placeholders": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Any other [bracket] values, e.g. {\"coffee spot\": \"Blue Door Caf\u00e9\", \"address\": \"12 Elm St\"}."
+     }
+    },
+    "required": [
+     "start_date"
+    ]
+   },
+   "route": "/v1/content-calendar",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "welcome_book",
+   "title": "Welcome Book Sections \u2014 Cabin & Lake House edition (KeyLedgerDesigns)",
+   "description": "Returns the 20 section texts of a fixed welcome book for a cabin or lake-house rental, with the template's [bracket] placeholders swapped for your property details (property name, area, host, phone, email, address, Wi-Fi, check-out time, emergency number, plus any other [bracket] via \"placeholders\", using the exact placeholder name). Text only (JSON): no slide or PDF design, no AI, no outside data. Cabin & lake house edition only. Unfilled [brackets] are left intact and listed. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "property_name": {
+      "type": "string",
+      "description": "Property name; fills [Property Name]."
+     },
+     "area_name": {
+      "type": "string",
+      "description": "Lake or area name; fills [Lake / Area Name]."
+     },
+     "town_region": {
+      "type": "string",
+      "description": "Town, region; fills [Town, Region]."
+     },
+     "host_name": {
+      "type": "string",
+      "description": "Host name(s); fills [Your Name], [Your Name(s)]."
+     },
+     "host_phone": {
+      "type": "string",
+      "description": "Host phone; fills [Phone], [phone]."
+     },
+     "host_email": {
+      "type": "string",
+      "description": "Host email; fills [Email]."
+     },
+     "address": {
+      "type": "string",
+      "description": "Full address; fills [full address], [full address, for deliveries & taxis]."
+     },
+     "wifi_network": {
+      "type": "string",
+      "description": "Wi-Fi network name; fills [network name], [network]."
+     },
+     "wifi_password": {
+      "type": "string",
+      "description": "Wi-Fi password; fills [password]."
+     },
+     "checkout_time": {
+      "type": "string",
+      "description": "Check-out time; fills [time] (check-out lines only)."
+     },
+     "emergency_number": {
+      "type": "string",
+      "description": "Local emergency number; fills [local emergency number]."
+     },
+     "placeholders": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "string"
+      },
+      "description": "Any other [bracket] values by exact, case-sensitive placeholder name, e.g. {\"Trail name\": \"Heron Loop\", \"code\": \"4821\"}. Overrides the named fields for the same key."
+     }
+    }
+   },
+   "route": "/v1/welcome-book",
+   "price_usd": "0.010000"
+  }
+ ]
+}
