@@ -1,0 +1,78 @@
+name: publish-pypi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build langchain-call402
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build langchain-call402
+      - name: Fail if Do Not Upload remains
+        run: |
+          python - <<'PY'
+          import tarfile
+          import zipfile
+          from pathlib import Path
+
+          MARKER = "Private :: Do Not Upload"
+
+          def fail(path, where):
+              raise SystemExit(f"blocked classifier in {path} ({where})")
+
+          def check_sdist(path: Path):
+              with tarfile.open(path, "r:*") as tf:
+                  for m in tf.getmembers():
+                      if not m.isfile():
+                          continue
+                      name = m.name
+                      if not name.endswith(("PKG-INFO", "METADATA", "pyproject.toml", "setup.cfg")):
+                          continue
+                      f = tf.extractfile(m)
+                      if f is None:
+                          continue
+                      text = f.read().decode("utf-8", errors="replace")
+                      if MARKER in text:
+                          fail(path, name)
+
+          def check_wheel(path: Path):
+              with zipfile.ZipFile(path) as zf:
+                  names = [n for n in zf.namelist() if n.endswith(".dist-info/METADATA")]
+                  if not names:
+                      raise SystemExit(f"no .dist-info/METADATA in {path}")
+                  for name in names:
+                      text = zf.read(name).decode("utf-8", errors="replace")
+                      if MARKER in text:
+                          fail(path, name)
+
+          dist = Path("langchain-call402/dist")
+          arts = list(dist.glob("*"))
+          if not arts:
+              raise SystemExit(f"no artifacts in {dist}")
+          for p in arts:
+              if p.suffix == ".whl":
+                  check_wheel(p)
+              elif p.name.endswith(".tar.gz") or p.suffix in {".gz", ".tgz"}:
+                  check_sdist(p)
+              else:
+                  text = p.read_text(errors="replace")
+                  if MARKER in text:
+                      fail(p, "file")
+          print("ok")
+          PY
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: langchain-call402/dist
