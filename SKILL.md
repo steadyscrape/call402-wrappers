@@ -53,9 +53,9 @@ Live values from `/v1/pricing` on 2026-11-29 (re-check before paying):
 
 Python packages in this repo (`langchain-call402`, `crewai-call402`) wrap the same REST routes and the same x402 flow. They also hold no keys. Use them if the agent is already in LangChain or CrewAI; otherwise raw HTTP is enough.
 
-## The 19 tools
+## The 22 tools
 
-Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-29. Refresh those URLs for current prices and full input schemas.
+Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-30. Refresh those URLs for current prices and full input schemas.
 
 | Tool | Route | Price (successful call) | Required input |
 |---|---|---|---|
@@ -72,12 +72,15 @@ Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-29. Refresh those
 | `patent_search` | `POST /v1/patents` | $0.01 | `query` (search) or `patent_number` (details). Optional search filters: `assignee`, `country`, `after`, `before`, `status` (`GRANT` or `APPLICATION`), `sort` (`relevance`, `new`, `old`), `limit` (1–10). |
 | `website_screenshot` | `POST /v1/screenshot` | $0.01 | `url`. Optional: `viewport` (`desktop` or `mobile`, default `desktop`). Failed or blocked captures are not charged. Returns PNG as base64. |
 | `product_price` | `POST /v1/product-price` | $0.01 | `url` (one public product page). Blocked stores come back free. |
+| `agent_readiness` | `POST /v1/agent-readiness` | $0.005 | `url` (one public page). Reports reachability, blocks or login walls, staleness, llms.txt, AI-crawler robots rules, structured data, OpenAPI/MCP paths. Blocked and login-walled results are billed; failed or invalid addresses are free. |
+| `geo_page_changes` | `POST /v1/geo-page-changes` | $0.04 | `businessName`, `website`, and `answers` (array of the AI answers you already have: `promptText`, `surface`, `answer`, optional `citations`, `namedBusiness`). Optional: `city`, `region`, `personAliases`. Returns up to five public-page changes; does not re-ask any assistant. |
 | `str_profit_calculator` | `POST /v1/str-profit-calculator` | $0.01 | `properties` (up to 5 names) and `year`. Optional: `platform_fees`, `bookings` (max 200), `expenses` (max 300). Spreadsheet math only; no AI and no outside data. Read the live schema for booking/expense fields. |
 | `guest_message_script` | `POST /v1/guest-message-script` | $0.01 | `situation`, `script` (1–32), or `section` (`BEFORE THEY BOOK`, `AFTER THEY BOOK`, `DURING THE STAY`, `CHECK-OUT & AFTER`). Optional: `placeholders`, `max_results` (1–10). No match = empty, not charged. |
 | `content_calendar` | `POST /v1/content-calendar` | $0.02 | `start_date` (`YYYY-MM-DD`). Optional: `town` or `market`, `placeholders`. Fixed 90-day plan; no AI generation. |
 | `welcome_book` | `POST /v1/welcome-book` | $0.01 | Optional property fields (`property_name`, `area_name`, `town_region`, `host_name`, `host_phone`, `host_email`, `address`, `wifi_network`, `wifi_password`, `checkout_time`, `emergency_number`) and `placeholders`. Cabin & lake house edition; unfilled `[brackets]` are left intact. |
 | `prediction_markets` | `POST /v1/prediction-markets` | $0.01 | Search by `query`, `category`, `event`, or up to 5 `markets` (link, slug, or id). Optional: `include_closed`, `min_volume`, `closing_within_days`, `sort`, `limit` (1–10, default 5). Up to 10 markets per call. |
 | `remote_jobs` | `POST /v1/remote-jobs` | $0.03 | `keywords` (array, 1–2 job-title phrases of at least two words), e.g. `["data engineer"]`. Optional: `exclude_keywords`, `worker_countries`, `regions`, `worker_timezone`, `max_timezone_diff_hours`, `remote_types`, `seniority`, `job_categories`, `posted_within_days` (1–90), `salary_only`, `include_unspecified_eligibility`, `limit` (1–10, default 5). |
+| `tiktok_top_ads` | `POST /v1/tiktok-top-ads` | $0.02 | No required input. Optional: `country` (2-letter code, default `US`), `period_days` (7, 30 or 180, default 30), `limit` (1–10, default 10). Public TikTok Creative Center Top Ads only. |
 
 ## Worked example: domain expiry (unpaid, then paid)
 

@@ -54,7 +54,7 @@ class Call402PaymentRequired(Call402Error):
 
 
 def load_catalog(live: bool = False, base_url: str = DEFAULT_BASE_URL, timeout: float = 30.0) -> List[Dict[str, Any]]:
-    """The 19 Call402 tools: name, title, description, inputSchema, route, price_usd.
+    """The 22 Call402 tools: name, title, description, inputSchema, route, price_usd.
 
     live=False uses the snapshot bundled with the package (no network).
     live=True reads GET /v1/tools and GET /v1/pricing from the API now.

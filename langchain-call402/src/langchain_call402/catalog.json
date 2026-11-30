@@ -1,11 +1,11 @@
 {
  "source": "https://api.call402.dev/v1/tools + /v1/pricing",
- "snapshot_at": "2026-11-29T13:43Z",
+ "snapshot_at": "2026-11-30T22:46Z",
  "tools": [
   {
    "name": "company_jobs",
    "title": "Open jobs at a company",
-   "description": "Current open roles from one company career board, read live: title, department, location, remote flag, employment type, salary when published, posting date and job URL. Give a board URL (https://job-boards.greenhouse.io/acme, https://jobs.lever.co/acme) or platform:slug (greenhouse:acme). Flat price per successful call; capped board count and result count. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Current open roles from one company career board, read live: title, department, location, remote flag, employment type, salary when published, posting date and job URL. Give a board URL (https://job-boards.greenhouse.io/acme, https://jobs.lever.co/acme) or platform:slug (greenhouse:acme). Flat price per successful call; capped board count and result count. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -63,7 +63,7 @@
   {
    "name": "company_profile",
    "title": "Company profile from its website",
-   "description": "Reads one company website (homepage plus about/contact pages) and returns company and legal name, description, industry guess, published address, founded year, stated employee count, logo, company social pages and detected website technologies. Company-level facts only: no email addresses or phone numbers. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Reads one company website (homepage plus about/contact pages) and returns company and legal name, description, industry guess, published address, founded year, stated employee count, logo, company social pages and detected website technologies. Company-level facts only: no email addresses or phone numbers. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -88,7 +88,7 @@
   {
    "name": "hiring_summary",
    "title": "Company hiring summary",
-   "description": "Hiring activity of one company from its public career board: open roles, roles posted in the last 7/30/90 days, trend, top functions, departments, locations, seniority and remote mix, and the newest roles with links. Give a company name, domain or career board URL. Flat price per successful call. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Hiring activity of one company from its public career board: open roles, roles posted in the last 7/30/90 days, trend, top functions, departments, locations, seniority and remote mix, and the newest roles with links. Give a company name, domain or career board URL. Flat price per successful call. Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -113,7 +113,7 @@
   {
    "name": "uk_company",
    "title": "UK company record (Companies House)",
-   "description": "One UK company from the public Companies House register: name, number, status, company type, incorporation and dissolution dates, SIC codes, registered office town and postcode district, accounts and confirmation statement dates, and previous names. Give a company number (00445790, SC123456) or a company name (best match). Company facts only: no officers or personal details. Flat price per company found. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "One UK company from the public Companies House register: name, number, status, company type, incorporation and dissolution dates, SIC codes, registered office town and postcode district, accounts and confirmation statement dates, and previous names. Give a company number (00445790, SC123456) or a company name (best match). Company facts only: no officers or personal details. Flat price per company found. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -133,7 +133,7 @@
   {
    "name": "keyword_suggestions",
    "title": "Keyword suggestions (autocomplete)",
-   "description": "Autocomplete keyword suggestions for one seed keyword from Google, YouTube, Google Shopping or Amazon, with an optional a-z expansion (seed + 26 letters). Returns each suggestion with the query that produced it, its position and word count. One seed and one platform per call, up to 200 suggestions. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Autocomplete keyword suggestions for one seed keyword from Google, YouTube, Google Shopping or Amazon, with an optional a-z expansion (seed + 26 letters). Returns each suggestion with the query that produced it, its position and word count. One seed and one platform per call, up to 200 suggestions. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -180,7 +180,7 @@
   {
    "name": "seo_audit",
    "title": "Technical SEO audit of a page",
-   "description": "Technical SEO check of one public web page: HTTP status, redirects, response time, title and meta description, H1, canonical, robots meta and X-Robots-Tag, indexability, hreflang, structured data types and errors, word count, images missing alt text, internal and external links, Open Graph and Twitter cards, plus a plain list of issues. One URL per call. Flat price per page audited. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Technical SEO check of one public web page: HTTP status, redirects, response time, title and meta description, H1, canonical, robots meta and X-Robots-Tag, indexability, hreflang, structured data types and errors, word count, images missing alt text, internal and external links, Open Graph and Twitter cards, plus a plain list of issues. One URL per call. Flat price per page audited. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -199,7 +199,7 @@
   {
    "name": "domain_expiry",
    "title": "Domain expiry and registration (RDAP)",
-   "description": "Registration facts for one domain from the official RDAP registry data: registered or not, registration date, expiry date and days left, last change, registrar, status codes, nameservers and DNSSEC. No registrant contact details. One domain per call. Flat price per registered domain checked. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Registration facts for one domain from the official RDAP registry data: registered or not, registration date, expiry date and days left, last change, registrar, status codes, nameservers and DNSSEC. No registrant contact details. One domain per call. Flat price per registered domain checked. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -218,7 +218,7 @@
   {
    "name": "form_d_filings",
    "title": "SEC Form D funding rounds",
-   "description": "Regulation D funding-round filings (SEC Form D) from SEC EDGAR: issuer, industry, state, amount offered and sold, investor count, date of first sale, exemptions and filing link. Give a company SEC CIK for its Form D history, or leave it out for the newest EDGAR business day. Pooled funds and SPVs are left out. Up to 10 filings per lookup. No related persons or contact details. Flat price per successful lookup. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Regulation D funding-round filings (SEC Form D) from SEC EDGAR: issuer, industry, state, amount offered and sold, investor count, date of first sale, exemptions and filing link. Give a company SEC CIK for its Form D history, or leave it out for the newest EDGAR business day. Pooled funds and SPVs are left out. Up to 10 filings per lookup. No related persons or contact details. Flat price per successful lookup. Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -244,7 +244,7 @@
   {
    "name": "job_search",
    "title": "Job search across career sites",
-   "description": "Searches open roles across thousands of company career sites (Greenhouse, Lever, Ashby, Workday and more) by title keywords, with optional country, location, remote and posting-age filters. Returns title, company, department, location, remote flag, employment type, salary when published, posting date and job URL, newest first. Up to 25 jobs per search. Flat price per successful search. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Searches open roles across thousands of company career sites (Greenhouse, Lever, Ashby, Workday and more) by title keywords, with optional country, location, remote and posting-age filters. Returns title, company, department, location, remote flag, employment type, salary when published, posting date and job URL, newest first. Up to 25 jobs per search. Flat price per successful search. Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -298,7 +298,7 @@
   {
    "name": "pdf_to_markdown",
    "title": "PDF text to markdown",
-   "description": "Extracts the text of one digital PDF from a public URL and returns it as markdown (headings, lists, paragraphs) or plain text, with page count. Text PDFs only: no OCR, so scanned image PDFs come back empty and are not charged. Up to 25 MB and 200 pages; returned text is capped at 300,000 characters. Flat price per PDF converted. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Extracts the text of one digital PDF from a public URL and returns it as markdown (headings, lists, paragraphs) or plain text, with page count. Text PDFs only: no OCR, so scanned image PDFs come back empty and are not charged. Up to 25 MB and 200 pages; returned text is capped at 300,000 characters. Flat price per PDF converted. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -325,7 +325,7 @@
   {
    "name": "patent_search",
    "title": "Google Patents search and details",
-   "description": "Searches Google Patents by keywords (optional assignee, country, date and status filters) and returns up to 10 patents with number, title, snippet, assignee, dates and PDF link; or, given one patent number, returns its details: abstract, first claim, claim count, legal status, expected expiry, assignees, CPC classes, citation counts and event timeline. One search or one patent per call. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Searches Google Patents by keywords (optional assignee, country, date and status filters) and returns up to 10 patents with number, title, snippet, assignee, dates and PDF link; or, given one patent number, returns its details: abstract, first claim, claim count, legal status, expected expiry, assignees, CPC classes, citation counts and event timeline. One search or one patent per call. Flat price per successful call. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -382,7 +382,7 @@
   {
    "name": "website_screenshot",
    "title": "Website screenshot",
-   "description": "Takes a PNG screenshot of one public web page in a desktop (1280x800) or mobile (390x844) viewport and returns the image as base64 with its SHA-256 hash, final URL, HTTP status and capture time. One URL and one viewport per call. Failed or blocked captures are not charged. Flat price per page captured. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Takes a PNG screenshot of one public web page in a desktop (1280x800) or mobile (390x844) viewport and returns the image as base64 with its SHA-256 hash, final URL, HTTP status and capture time. One URL and one viewport per call. Failed or blocked captures are not charged. Flat price per page captured. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -409,7 +409,7 @@
   {
    "name": "product_price",
    "title": "Product price and stock check",
-   "description": "Reads one public product page and returns its current price, currency, variant price range, in-stock flag and availability, plus title, brand, SKU, GTIN, MPN, rating, review count and image, from the store's own product data. Works best on Shopify, DTC and other stores that publish schema.org product data; some large retailers block automated checks and those come back free. One product URL per call. Flat price per product checked. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Reads one public product page and returns its current price, currency, variant price range, in-stock flag and availability, plus title, brand, SKU, GTIN, MPN, rating, review count and image, from the store's own product data. Works best on Shopify, DTC and other stores that publish schema.org product data; some large retailers block automated checks and those come back free. One product URL per call. Flat price per product checked. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -426,9 +426,75 @@
    "price_usd": "0.010000"
   },
   {
+   "name": "agent_readiness",
+   "title": "Agent-readiness check of a site",
+   "description": "Checks one public web page and reports whether it is reachable, blocked, rate-limited or login-walled, whether it looks stale, and whether it publishes llms.txt, robots rules for AI crawlers, structured data, OpenAPI or Swagger, MCP or ai-plugin paths, and docs or pricing links. Public pages only; this is not a way around logins, bot blocks or captchas. Blocked and login-walled results are billed; failed, timed-out or invalid addresses are free. One URL per call. Price: $0.005 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "One public page URL, e.g. https://example.com/."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/agent-readiness",
+   "price_usd": "0.005000"
+  },
+  {
+   "name": "geo_page_changes",
+   "title": "GEO page changes from your AI answers",
+   "description": "Takes one official business name, one public website, and the AI-answer evidence you already have, then returns up to five public-page changes: the page, what to change, why those answers point there, and how to re-check. You supply the answers; this tool does not re-ask ChatGPT or any other assistant. Public pages only; this is not a way around logins, bot blocks or captchas. Empty, failed or invalid results are free. One site per call. Price: $0.04 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "businessName": {
+      "type": "string",
+      "description": "Official business name."
+     },
+     "website": {
+      "type": "string",
+      "description": "Public website URL, e.g. https://example.com/."
+     },
+     "city": {
+      "type": "string",
+      "description": "Optional city, used only to phrase suggestions."
+     },
+     "region": {
+      "type": "string",
+      "description": "Optional region or state."
+     },
+     "personAliases": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Optional person names to mask in the change list."
+     },
+     "answers": {
+      "type": "array",
+      "description": "The questions you asked and the answers you received (promptText, surface, answer, optional citations, optional namedBusiness).",
+      "items": {
+       "type": "object"
+      }
+     }
+    },
+    "required": [
+     "businessName",
+     "website",
+     "answers"
+    ]
+   },
+   "route": "/v1/geo-page-changes",
+   "price_usd": "0.040000"
+  },
+  {
    "name": "str_profit_calculator",
    "title": "STR Profit Calculator (STR Profit Tracker, KeyLedgerDesigns)",
-   "description": "Deterministic spreadsheet math from the STR Profit Tracker workbook. Send up to 5 properties, platform fee %s, the year, bookings and expenses; get back the Dashboard the workbook formulas produce: per-property bookings, nights, gross, platform fees, host payout, expenses, net profit, occupancy (nights / 365), ADR and RevPAR, plus the monthly P&L for the year. No AI, no external data. Caps: 5 properties, 200 bookings, 300 expenses per call. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Deterministic spreadsheet math from the STR Profit Tracker workbook. Send up to 5 properties, platform fee %s, the year, bookings and expenses; get back the Dashboard the workbook formulas produce: per-property bookings, nights, gross, platform fees, host payout, expenses, net profit, occupancy (nights / 365), ADR and RevPAR, plus the monthly P&L for the year. No AI, no external data. Caps: 5 properties, 200 bookings, 300 expenses per call. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -555,7 +621,7 @@
   {
    "name": "guest_message_script",
    "title": "Guest Message Script (Guest Message Library, KeyLedgerDesigns)",
-   "description": "Returns the matching ready-written short-term-rental guest message from a fixed library of 32 scripts in 4 sections (before they book, after they book, during the stay, check-out & after). Name a scenario (script number, section or a few words) and optionally the [bracket] values; the script comes back filled where values were supplied, other [brackets] left intact. No AI. No match = empty result, not charged. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Returns the matching ready-written short-term-rental guest message from a fixed library of 32 scripts in 4 sections (before they book, after they book, during the stay, check-out & after). Name a scenario (script number, section or a few words) and optionally the [bracket] values; the script comes back filled where values were supplied, other [brackets] left intact. No AI. No match = empty result, not charged. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -600,7 +666,7 @@
   {
    "name": "content_calendar",
    "title": "90-Day Content Calendar (Realtor 90-Day Content System, KeyLedgerDesigns)",
-   "description": "Fixed pre-written 90-day social plan for real-estate agents: 65 posts (13 weeks, Mon-Fri pillars Market, Local Love, Listing, Education, Personal) plus 15 caption templates. Send a start date and optionally your town/market; get every post dated from that start date with the [bracket] placeholders swapped for your values. No AI generation, no new posts, no external data. Price: $0.02 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Fixed pre-written 90-day social plan for real-estate agents: 65 posts (13 weeks, Mon-Fri pillars Market, Local Love, Listing, Education, Personal) plus 15 caption templates. Send a start date and optionally your town/market; get every post dated from that start date with the [bracket] placeholders swapped for your values. No AI generation, no new posts, no external data. Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -621,7 +687,7 @@
       "additionalProperties": {
        "type": "string"
       },
-      "description": "Any other [bracket] values, e.g. {\"coffee spot\": \"Blue Door Caf\u00e9\", \"address\": \"12 Elm St\"}."
+      "description": "Any other [bracket] values, e.g. {\"coffee spot\": \"Blue Door Café\", \"address\": \"12 Elm St\"}."
      }
     },
     "required": [
@@ -633,8 +699,8 @@
   },
   {
    "name": "welcome_book",
-   "title": "Welcome Book Sections \u2014 Cabin & Lake House edition (KeyLedgerDesigns)",
-   "description": "Returns the 20 section texts of a fixed welcome book for a cabin or lake-house rental, with the template's [bracket] placeholders swapped for your property details (property name, area, host, phone, email, address, Wi-Fi, check-out time, emergency number, plus any other [bracket] via \"placeholders\", using the exact placeholder name). Text only (JSON): no slide or PDF design, no AI, no outside data. Cabin & lake house edition only. Unfilled [brackets] are left intact and listed. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "title": "Welcome Book Sections — Cabin & Lake House edition (KeyLedgerDesigns)",
+   "description": "Returns the 20 section texts of a fixed welcome book for a cabin or lake-house rental, with the template's [bracket] placeholders swapped for your property details (property name, area, host, phone, email, address, Wi-Fi, check-out time, emergency number, plus any other [bracket] via \"placeholders\", using the exact placeholder name). Text only (JSON): no slide or PDF design, no AI, no outside data. Cabin & lake house edition only. Unfilled [brackets] are left intact and listed. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -697,7 +763,7 @@
   {
    "name": "prediction_markets",
    "title": "Polymarket prediction market odds",
-   "description": "Current Polymarket odds from the official public market data: question, every outcome with its price (0-1 = implied probability), leading outcome, bid/ask and spread, 24h and 1w price change, volume, liquidity, open interest, status, close date and result. Search by keywords, browse a category, read one event, or look up up to 5 markets by link, slug or id. Up to 10 markets per call. Flat price per successful call. Not affiliated with Polymarket; not for capital-markets firms or data redistribution. Price: $0.01 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Current Polymarket odds from the official public market data: question, every outcome with its price (0-1 = implied probability), leading outcome, bid/ask and spread, 24h and 1w price change, volume, liquidity, open interest, status, close date and result. Search by keywords, browse a category, read one event, or look up up to 5 markets by link, slug or id. Up to 10 markets per call. Flat price per successful call. Not affiliated with Polymarket; not for capital-markets firms or data redistribution. Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -775,7 +841,7 @@
   {
    "name": "remote_jobs",
    "title": "Remote jobs by title and worker location",
-   "description": "Remote-only open roles straight from employer career sites (Greenhouse, Lever, Ashby, Workable and more), matched on 1-2 job-title phrases of at least two words (e.g. \"data engineer\"). Filter by the countries or regions the hire may live in, a worker timezone, seniority, job category, posting age or published salary. Returns title, company, remote type and scope, eligible countries and regions, seniority, category, employment type, salary when published, posting date and job URL. Up to 10 jobs per call. Flat price per successful call. Price: $0.03 per successful call (x402 USDC on eip155:8453). Failed or empty calls are never charged.",
+   "description": "Remote-only open roles straight from employer career sites (Greenhouse, Lever, Ashby, Workable and more), matched on 1-2 job-title phrases of at least two words (e.g. \"data engineer\"). Filter by the countries or regions the hire may live in, a worker timezone, seniority, job category, posting age or published salary. Returns title, company, remote type and scope, eligible countries and regions, seniority, category, employment type, salary when published, posting date and job URL. Up to 10 jobs per call. Flat price per successful call. Price: $0.03 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -903,6 +969,37 @@
    },
    "route": "/v1/remote-jobs",
    "price_usd": "0.030000"
+  },
+  {
+   "name": "tiktok_top_ads",
+   "title": "Top TikTok ads (Creative Center)",
+   "description": "Top-performing ads from TikTok Creative Center's public Top Ads library: caption, brand, industry, objective, CTR, likes, budget level, video and cover links, and the Creative Center page. One country and one look-back window (7, 30 or 180 days) per call, up to 10 ads from the first page of results. Flat price per successful call. Public ads only; no login. Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "country": {
+      "type": "string",
+      "description": "One 2-letter country code covered by Creative Center Top Ads (default US)."
+     },
+     "period_days": {
+      "type": "integer",
+      "enum": [
+       7,
+       30,
+       180
+      ],
+      "description": "Look-back window in days: 7, 30 or 180 (default 30)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Ads to return (default 10)."
+     }
+    }
+   },
+   "route": "/v1/tiktok-top-ads",
+   "price_usd": "0.020000"
   }
  ]
 }
