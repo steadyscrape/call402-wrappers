@@ -58,9 +58,9 @@ print(Crew(agents=[analyst], tasks=[task]).kickoff())   # $0.01 + $0.02 if both 
 
 Each tool's `args_schema` is a Pydantic model built from the tool's live JSON `inputSchema`. `tool.run(...)` returns the JSON result as a string. Without a signer, `run` raises `Call402PaymentRequired` (`.status == 402`, `.charged is False`, `.payment_required` holds the requirements). Other non-2xx answers raise `Call402Error`.
 
-## The 22 tools
+## The 28 tools
 
-Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-30. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
+Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
 | Tool | What it does | Route | Price per successful call |
 |---|---|---|---|
@@ -86,6 +86,12 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-30. Th
 | `prediction_markets` | Polymarket prediction market odds | `POST /v1/prediction-markets` | $0.01 |
 | `remote_jobs` | Remote jobs by title and worker location | `POST /v1/remote-jobs` | $0.03 |
 | `tiktok_top_ads` | Top TikTok ads (Creative Center) | `POST /v1/tiktok-top-ads` | $0.02 |
+| `building_permits` | Canada building permits | `POST /v1/building-permits` | $0.01 |
+| `public_tenders` | Public tenders search | `POST /v1/public-tenders` | $0.01 |
+| `pdf_ocr` | Scanned PDF OCR | `POST /v1/pdf-ocr` | $0.02 |
+| `bulk_file_download` | Bulk file download (ZIP + SHA-256) | `POST /v1/bulk-file-download` | $0.02 |
+| `apify_store_tracker` | Apify Store Actor stats | `POST /v1/apify-store` | $0.005 |
+| `wcag_quick_check` | WCAG Quick Check (automated) | `POST /v1/wcag-quick-check` | $0.01 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

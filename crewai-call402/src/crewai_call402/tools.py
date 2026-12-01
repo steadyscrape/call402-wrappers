@@ -63,7 +63,7 @@ def get_call402_tools(
     base_url: str = DEFAULT_BASE_URL,
     client: Optional[Call402Client] = None,
 ) -> List[Call402Tool]:
-    """Return CrewAI tools for the Call402 tools (all 22 by default).
+    """Return CrewAI tools for the Call402 tools (all 28 by default).
 
     payment_signer: your own x402 signer (see README). Without one, a call raises
       Call402PaymentRequired carrying the 402 PaymentRequired; nothing is charged.

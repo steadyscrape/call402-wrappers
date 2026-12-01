@@ -39,7 +39,7 @@ def pay(payment_required: dict) -> str:
 ```python
 from langchain_call402 import get_call402_tools, Call402ToolException
 
-tools = get_call402_tools(payment_signer=pay)           # all 22; or include=["domain_expiry"]
+tools = get_call402_tools(payment_signer=pay)           # all 28; or include=["domain_expiry"]
 domain_expiry = next(t for t in tools if t.name == "domain_expiry")
 print(domain_expiry.invoke({"domain": "example.com"}))  # $0.01 if a result comes back
 
@@ -55,9 +55,9 @@ except Call402ToolException as e:
 # agent should see the 402/400 text as the tool result instead of an exception.
 ```
 
-## The 22 tools
+## The 28 tools
 
-Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-30. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
+Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
 | Tool | What it does | Route | Price per successful call |
 |---|---|---|---|
@@ -83,6 +83,12 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-11-30. Th
 | `prediction_markets` | Polymarket prediction market odds | `POST /v1/prediction-markets` | $0.01 |
 | `remote_jobs` | Remote jobs by title and worker location | `POST /v1/remote-jobs` | $0.03 |
 | `tiktok_top_ads` | Top TikTok ads (Creative Center) | `POST /v1/tiktok-top-ads` | $0.02 |
+| `building_permits` | Canada building permits | `POST /v1/building-permits` | $0.01 |
+| `public_tenders` | Public tenders search | `POST /v1/public-tenders` | $0.01 |
+| `pdf_ocr` | Scanned PDF OCR | `POST /v1/pdf-ocr` | $0.02 |
+| `bulk_file_download` | Bulk file download (ZIP + SHA-256) | `POST /v1/bulk-file-download` | $0.02 |
+| `apify_store_tracker` | Apify Store Actor stats | `POST /v1/apify-store` | $0.005 |
+| `wcag_quick_check` | WCAG Quick Check (automated) | `POST /v1/wcag-quick-check` | $0.01 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

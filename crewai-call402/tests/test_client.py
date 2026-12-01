@@ -31,6 +31,12 @@ EXPECTED = {
     "prediction_markets": ("/v1/prediction-markets", "0.010000"),
     "remote_jobs": ("/v1/remote-jobs", "0.030000"),
     "tiktok_top_ads": ("/v1/tiktok-top-ads", "0.020000"),
+    "building_permits": ("/v1/building-permits", "0.010000"),
+    "public_tenders": ("/v1/public-tenders", "0.010000"),
+    "pdf_ocr": ("/v1/pdf-ocr", "0.020000"),
+    "bulk_file_download": ("/v1/bulk-file-download", "0.020000"),
+    "apify_store_tracker": ("/v1/apify-store", "0.005000"),
+    "wcag_quick_check": ("/v1/wcag-quick-check", "0.010000"),
 }
 
 PR = {
@@ -72,12 +78,12 @@ def client(api, signer=None):
     return Call402Client(payment_signer=signer, http_client=httpx.Client(transport=httpx.MockTransport(api)))
 
 
-def test_catalog_has_the_22_live_tools_with_routes_and_prices():
+def test_catalog_has_the_28_live_tools_with_routes_and_prices():
     cat = {t["name"]: (t["route"], t["price_usd"]) for t in load_catalog()}
     assert cat == EXPECTED
 
 
-def test_tool_list_builds_all_22():
+def test_tool_list_builds_all_28():
     tools = get_call402_tools()
     assert sorted(t.name for t in tools) == sorted(EXPECTED)
 

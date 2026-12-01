@@ -53,9 +53,9 @@ Live values from `/v1/pricing` on 2026-11-29 (re-check before paying):
 
 Python packages in this repo (`langchain-call402`, `crewai-call402`) wrap the same REST routes and the same x402 flow. They also hold no keys. Use them if the agent is already in LangChain or CrewAI; otherwise raw HTTP is enough.
 
-## The 22 tools
+## The 28 tools
 
-Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-30. Refresh those URLs for current prices and full input schemas.
+Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-12-01. Refresh those URLs for current prices and full input schemas.
 
 | Tool | Route | Price (successful call) | Required input |
 |---|---|---|---|
@@ -81,6 +81,12 @@ Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-11-30. Refresh those
 | `prediction_markets` | `POST /v1/prediction-markets` | $0.01 | Search by `query`, `category`, `event`, or up to 5 `markets` (link, slug, or id). Optional: `include_closed`, `min_volume`, `closing_within_days`, `sort`, `limit` (1–10, default 5). Up to 10 markets per call. |
 | `remote_jobs` | `POST /v1/remote-jobs` | $0.03 | `keywords` (array, 1–2 job-title phrases of at least two words), e.g. `["data engineer"]`. Optional: `exclude_keywords`, `worker_countries`, `regions`, `worker_timezone`, `max_timezone_diff_hours`, `remote_types`, `seniority`, `job_categories`, `posted_within_days` (1–90), `salary_only`, `include_unspecified_eligibility`, `limit` (1–10, default 5). |
 | `tiktok_top_ads` | `POST /v1/tiktok-top-ads` | $0.02 | No required input. Optional: `country` (2-letter code, default `US`), `period_days` (7, 30 or 180, default 30), `limit` (1–10, default 10). Public TikTok Creative Center Top Ads only. |
+| `building_permits` | `POST /v1/building-permits` | $0.01 | Optional: `cities`, `keywords`, `issued_within_days`, `min_value`, `limit`. Recently issued permits from Toronto, Vancouver, Calgary and Montréal open-data portals. |
+| `public_tenders` | `POST /v1/public-tenders` | $0.01 | `keywords` (array). Optional: `sources`, `posted_within_days`, `limit`. Recent public tender notices from official feeds. |
+| `pdf_ocr` | `POST /v1/pdf-ocr` | $0.02 | `url` (one public scanned PDF). Optional: `max_pages`, `languages`, `format`. OCR text as markdown or plain text. |
+| `bulk_file_download` | `POST /v1/bulk-file-download` | $0.02 | `urls` (up to 5 public file URLs). Returns one ZIP (base64) with a per-file manifest. |
+| `apify_store_tracker` | `POST /v1/apify-store` | $0.005 | Optional: `search`, `actors`, `sort_by`, `limit`. Public Apify Store usage, runs, rating and pricing data. |
+| `wcag_quick_check` | `POST /v1/wcag-quick-check` | $0.01 | `url` (one public page). Optional: `level`, `viewports`. Automated axe-core WCAG 2.2 A/AA check. |
 
 ## Worked example: domain expiry (unpaid, then paid)
 
