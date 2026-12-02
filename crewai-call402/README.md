@@ -58,9 +58,9 @@ print(Crew(agents=[analyst], tasks=[task]).kickoff())   # $0.01 + $0.02 if both 
 
 Each tool's `args_schema` is a Pydantic model built from the tool's live JSON `inputSchema`. `tool.run(...)` returns the JSON result as a string. Without a signer, `run` raises `Call402PaymentRequired` (`.status == 402`, `.charged is False`, `.payment_required` holds the requirements). Other non-2xx answers raise `Call402Error`.
 
-## The 28 tools
+## The 32 tools
 
-Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
+Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-02. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
 | Tool | What it does | Route | Price per successful call |
 |---|---|---|---|
@@ -92,6 +92,10 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. Th
 | `bulk_file_download` | Bulk file download (ZIP + SHA-256) | `POST /v1/bulk-file-download` | $0.02 |
 | `apify_store_tracker` | Apify Store Actor stats | `POST /v1/apify-store` | $0.005 |
 | `wcag_quick_check` | WCAG Quick Check (automated) | `POST /v1/wcag-quick-check` | $0.01 |
+| `website_clean_text` | Website to clean text (main content as markdown) | `POST /v1/website-clean-text` | $0.005 |
+| `x402_check` | x402 payment setup check (pre-flight, never pays) | `POST /v1/x402-check` | $0.005 |
+| `citation_check` | Citation check (does this reference exist and match?) | `POST /v1/citation-check` | $0.01 |
+| `cloud_price_compare` | Cloud price compare (AWS EC2 vs Azure VM) | `POST /v1/cloud-price-compare` | $0.03 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

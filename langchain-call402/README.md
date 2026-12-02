@@ -39,7 +39,7 @@ def pay(payment_required: dict) -> str:
 ```python
 from langchain_call402 import get_call402_tools, Call402ToolException
 
-tools = get_call402_tools(payment_signer=pay)           # all 28; or include=["domain_expiry"]
+tools = get_call402_tools(payment_signer=pay)           # all 32; or include=["domain_expiry"]
 domain_expiry = next(t for t in tools if t.name == "domain_expiry")
 print(domain_expiry.invoke({"domain": "example.com"}))  # $0.01 if a result comes back
 
@@ -55,9 +55,9 @@ except Call402ToolException as e:
 # agent should see the 402/400 text as the tool result instead of an exception.
 ```
 
-## The 28 tools
+## The 32 tools
 
-Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
+Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-02. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
 | Tool | What it does | Route | Price per successful call |
 |---|---|---|---|
@@ -89,6 +89,10 @@ Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-01. Th
 | `bulk_file_download` | Bulk file download (ZIP + SHA-256) | `POST /v1/bulk-file-download` | $0.02 |
 | `apify_store_tracker` | Apify Store Actor stats | `POST /v1/apify-store` | $0.005 |
 | `wcag_quick_check` | WCAG Quick Check (automated) | `POST /v1/wcag-quick-check` | $0.01 |
+| `website_clean_text` | Website to clean text (main content as markdown) | `POST /v1/website-clean-text` | $0.005 |
+| `x402_check` | x402 payment setup check (pre-flight, never pays) | `POST /v1/x402-check` | $0.005 |
+| `citation_check` | Citation check (does this reference exist and match?) | `POST /v1/citation-check` | $0.01 |
+| `cloud_price_compare` | Cloud price compare (AWS EC2 vs Azure VM) | `POST /v1/cloud-price-compare` | $0.03 |
 
 Base URL `https://api.call402.dev`. Discovery: `GET /v1/tools`, `GET /v1/pricing`, `GET /.well-known/x402`, and MCP at `/mcp`.
 

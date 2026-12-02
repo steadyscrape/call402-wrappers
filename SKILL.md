@@ -53,9 +53,9 @@ Live values from `/v1/pricing` on 2026-11-29 (re-check before paying):
 
 Python packages in this repo (`langchain-call402`, `crewai-call402`) wrap the same REST routes and the same x402 flow. They also hold no keys. Use them if the agent is already in LangChain or CrewAI; otherwise raw HTTP is enough.
 
-## The 28 tools
+## The 32 tools
 
-Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-12-01. Refresh those URLs for current prices and full input schemas.
+Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-12-02. Refresh those URLs for current prices and full input schemas.
 
 | Tool | Route | Price (successful call) | Required input |
 |---|---|---|---|
@@ -87,6 +87,10 @@ Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-12-01. Refresh those
 | `bulk_file_download` | `POST /v1/bulk-file-download` | $0.02 | `urls` (up to 5 public file URLs). Returns one ZIP (base64) with a per-file manifest. |
 | `apify_store_tracker` | `POST /v1/apify-store` | $0.005 | Optional: `search`, `actors`, `sort_by`, `limit`. Public Apify Store usage, runs, rating and pricing data. |
 | `wcag_quick_check` | `POST /v1/wcag-quick-check` | $0.01 | `url` (one public page). Optional: `level`, `viewports`. Automated axe-core WCAG 2.2 A/AA check. |
+| `website_clean_text` | `POST /v1/website-clean-text` | $0.005 | `url` (one public page). Optional: `format` (`markdown` or `text`, default `markdown`), `include_links` (default false), `max_chars` (500–100000, default 20000). Main content only; JavaScript-only pages come back `js_required` and are not charged. Billed only when at least 30 words of main text come back. |
+| `x402_check` | `POST /v1/x402-check` | $0.005 | `url` (the x402-protected endpoint). Optional: `method` (`auto`, `GET`, `POST`; default `auto`), `body` (JSON, up to 4 KB, never a payment), `facilitator_url`. Grades the unpaid 402 challenge; never signs or pays. Unreachable URLs are not charged. |
+| `citation_check` | `POST /v1/citation-check` | $0.01 | `references` (array, 1–10): a DOI, a reference string, or an object with `doi`, `title`, `authors`, `year`, `journal`. Returns verified, mismatch, not_found or exists_unverified per reference. No AI reading of the paper. |
+| `cloud_price_compare` | `POST /v1/cloud-price-compare` | $0.03 | `region` (AWS code like `us-east-1` or Azure region like `eastus`). Plus `aws_instance` or `azure_size`, or `vcpu` with `memory_gib`. Optional: `os` (`linux` or `windows`), `arch`, `hours_per_month` (default 730), `include_burstable`. AWS EC2 vs Azure VM on-demand; charged only when both clouds return a price. |
 
 ## Worked example: domain expiry (unpaid, then paid)
 

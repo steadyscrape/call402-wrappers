@@ -1,11 +1,11 @@
 {
  "source": "https://api.call402.dev/v1/tools + /v1/pricing",
- "snapshot_at": "2026-12-01T20:23Z",
+ "snapshot_at": "2026-12-02T08:55Z",
  "tools": [
   {
    "name": "company_jobs",
    "title": "Open jobs at a company",
-   "description": "List the open jobs at one specific company, like \"what is Acme hiring for right now\". Reads the company's own career board live (Greenhouse, Lever, Ashby, Workday and more) and returns title, department, location, remote flag, employment type, salary when published, posting date and job URL. Use this when you already know the company. Give a board URL (https://job-boards.greenhouse.io/acme) or platform:slug (greenhouse:acme), with optional title keywords, location, remote-only and posted-within-days filters. Not for searching jobs across many companies (use job_search), remote roles by worker location (use remote_jobs) or hiring trends (use hiring_summary). One board per call, up to 25 jobs. Example input: {\"companies\":[\"greenhouse:acme\"],\"keywords\":[\"engineer\"],\"limit\":10} Example output: {\"count\":1,\"jobs\":[{\"title\":\"Backend Engineer\",\"company\":\"Acme\",\"location\":\"Remote - US\",\"remote\":true,\"postedAt\":\"2026-11-20\",\"url\":\"https://job-boards.greenhouse.io/acme/jobs/1\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "description": "List the open jobs at one specific company, like \"what is Acme hiring for right now\". Reads the company's own career board live (Greenhouse, Lever, Ashby, Workday and more) and returns title, department, location, remote flag, employment type, salary when published, posting date and job URL. Use this when you already know the company. Give a board URL (https://job-boards.greenhouse.io/acme) or platform:slug (greenhouse:acme), with optional title keywords, location, remote-only and posted-within-days filters. Not for searching jobs across many companies (use job_search), remote roles by worker location (use remote_jobs) or hiring trends (use hiring_summary). One board per call, up to 25 jobs. Example input: {\"companies\":[\"greenhouse:acme\"],\"keywords\":[\"engineer\"],\"limit\":10} Example output: {\"count\":1,\"jobs\":[{\"title\":\"Backend Engineer\",\"company\":\"Acme\",\"location\":\"Remote - US\",\"remote\":true,\"postedAt\":\"2026-11-20\",\"url\":\"https://job-boards.greenhouse.io/acme/jobs/1\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp; pay-per-call only: prepaid and pack credit are not accepted for this tool). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -298,7 +298,7 @@
   {
    "name": "pdf_to_markdown",
    "title": "PDF text to markdown",
-   "description": "Turn a text-based PDF into clean markdown or plain text, like \"read this PDF link\". Returns the text plus page count, with headings, lists and paragraphs kept in markdown mode. Use this for digital PDFs such as reports, contracts, papers and manuals at a public URL. Not for scanned or image-only PDFs (those come back empty and are not charged; use pdf_ocr) or PDFs behind a login. Up to 25 MB and 200 pages; returned text is capped at 300,000 characters. One PDF per call. Example input: {\"url\":\"https://example.com/report.pdf\"} Example output: {\"count\":1,\"pdf\":{\"url\":\"https://example.com/report.pdf\",\"pageCount\":12,\"format\":\"markdown\",\"content\":\"# Annual report\\n\\n...\"}} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "description": "Turn a text-based PDF into clean markdown or plain text, like \"read this PDF link\". Returns the text plus page count, with headings, lists and paragraphs kept in markdown mode. Use this for digital PDFs such as reports, contracts, papers and manuals at a public URL. Not for scanned or image-only PDFs (those come back empty and are not charged; use pdf_ocr) or PDFs behind a login. Up to 25 MB and 200 pages; returned text is capped at 300,000 characters. One PDF per call. Example input: {\"url\":\"https://example.com/report.pdf\"} Example output: {\"count\":1,\"pdf\":{\"url\":\"https://example.com/report.pdf\",\"pageCount\":12,\"format\":\"markdown\",\"content\":\"# Annual report\\n\\n...\"}} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp; pay-per-call only: prepaid and pack credit are not accepted for this tool). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
@@ -490,6 +490,260 @@
    },
    "route": "/v1/geo-page-changes",
    "price_usd": "0.040000"
+  },
+  {
+   "name": "building_permits",
+   "title": "Canada building permits",
+   "description": "Find recently issued building permits in Canada, like \"new roof permits in Toronto in the last 30 days\" (leads for contractors, market research). Reads open city data from Toronto, Vancouver, Calgary and Montréal and returns permit number, issue date, work type, description, estimated value, address and the source licence. Optional keywords (e.g. roof, toiture). Up to 2 cities and 10 permits per call, issued in the last 1-90 days. Not for cities outside those four. Calls that find no permits are not charged. Example input: {\"cities\":[\"toronto\"],\"keywords\":[\"roof\"],\"issued_within_days\":30,\"limit\":10} Example output: {\"count\":1,\"permits\":[{\"permitNumber\":\"26 256914 BLD\",\"city\":\"Toronto\",\"province\":\"ON\",\"issuedDate\":\"2026-11-27\",\"workType\":\"Garage\",\"description\":\"Repair of the existing detached garage ...\",\"estimatedValue\":15000,\"currency\":\"CAD\",\"address\":\"32 AUGUSTA AVE, Toronto, ON\",\"sourceUrl\":\"https://open.toronto.ca/dataset/building-permits-active-permits/\",\"licence\":\"Open Government Licence – Toronto\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "cities": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "toronto",
+        "vancouver",
+        "calgary",
+        "montreal"
+       ]
+      },
+      "maxItems": 2,
+      "description": "Up to 2 of toronto, vancouver, calgary, montreal (default toronto)."
+     },
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Optional words to match in the permit description or work type."
+     },
+     "issued_within_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 90,
+      "description": "Look-back window in days (default 14)."
+     },
+     "min_value": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Optional minimum estimated value (CAD)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Permits to return (default 10)."
+     }
+    }
+   },
+   "route": "/v1/building-permits",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "public_tenders",
+   "title": "Public tenders search",
+   "description": "Find government contract and tender notices to bid on, like \"cleaning services tenders in Canada this month\". Reads official feeds from SAM.gov (US), CanadaBuys, TED (EU), SEAO (Québec), City of Toronto and Yukon and returns title, buyer, country, posted date, response deadline, codes (NAICS, UNSPSC, CPV), estimated value and the notice link. Up to 5 keywords and 10 notices per call, posted in the last 1-30 days. Not for company (non-government) RFPs or the tender documents themselves. Calls that find no notices are not charged. Example input: {\"keywords\":[\"software\"],\"posted_within_days\":7,\"limit\":10} Example output: {\"count\":1,\"notices\":[{\"noticeId\":\"835235-2026\",\"source\":\"ted\",\"sourceName\":\"TED (EU)\",\"title\":\"Norway – Framework agreement ...\",\"buyerCountry\":\"NO\",\"postedDate\":\"2026-12-01T00:00:00Z\",\"responseDeadline\":\"2027-02-01Z\",\"url\":\"https://ted.europa.eu/en/notice/-/detail/835235-2026\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "keywords": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Words to match in the notice, e.g. [\"software\"]."
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "sam",
+        "canadabuys",
+        "ted",
+        "seao",
+        "toronto",
+        "yukon"
+       ]
+      },
+      "description": "Feeds to search (default all six)."
+     },
+     "posted_within_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30,
+      "description": "Look-back window in days (default 7)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Notices to return (default 10)."
+     }
+    },
+    "required": [
+     "keywords"
+    ]
+   },
+   "route": "/v1/public-tenders",
+   "price_usd": "0.010000"
+  },
+  {
+   "name": "pdf_ocr",
+   "title": "Scanned PDF OCR",
+   "description": "Read a scanned or image-only PDF with OCR, like \"get the text out of this scanned contract\". Returns markdown or plain text, pages processed, page count and mean OCR confidence. Use this when pdf_to_markdown comes back empty. Reads the first 1-3 pages per call, in up to 2 document languages (English, Spanish, French, German, Portuguese, Italian); pages that already have a text layer are read directly. Not for non-PDF images or long documents in one call. Empty or low-confidence results are not charged. One PDF per call. Example input: {\"url\":\"https://www.archives.gov/files/research/jfk/releases/docid-32112987.pdf\",\"max_pages\":3} Example output: {\"count\":1,\"pdf\":{\"url\":\"https://example.com/scan.pdf\",\"status\":\"partial\",\"pageCount\":36,\"pagesProcessed\":3,\"meanConfidence\":87,\"format\":\"markdown\",\"content\":\"SECRET ...\"}} Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp; pay-per-call only: prepaid and pack credit are not accepted for this tool). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Direct public URL of one PDF file."
+     },
+     "max_pages": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3,
+      "description": "Pages to read from the start (default 3)."
+     },
+     "languages": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "eng",
+        "spa",
+        "fra",
+        "deu",
+        "por",
+        "ita"
+       ]
+      },
+      "maxItems": 2,
+      "description": "Document languages (default [\"eng\"])."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "markdown",
+       "text"
+      ],
+      "description": "Default markdown."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/pdf-ocr",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "bulk_file_download",
+   "title": "Bulk file download (ZIP + SHA-256)",
+   "description": "Download several public files at once and get one ZIP with proof, like \"grab these 5 image and PDF links and give me the hashes\". Returns a ZIP (base64) and a per-file manifest with final URL, HTTP status, detected type, size and SHA-256. Use this to archive evidence, collect assets or verify files. Up to 5 URLs, 2 MB per file and 5 MB in total; internal-network and credential URLs are refused. Not for large media, whole websites or files behind a login. Calls that save no file are not charged. Example input: {\"urls\":[\"https://www.w3.org/Icons/w3c_home.png\"]} Example output: {\"count\":1,\"zip\":{\"contentType\":\"application/zip\",\"byteLength\":2010,\"zipBase64\":\"UEsDBBQ...\"},\"files\":[{\"index\":0,\"sourceUrl\":\"https://www.w3.org/Icons/w3c_home.png\",\"status\":\"saved\",\"saved\":true,\"httpStatus\":200,\"detectedMediaType\":\"png\",\"byteLength\":1848,\"sha256\":\"590608bf...\",\"zipEntryName\":\"w3c-72x48.png\"}]} Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "urls": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 5,
+      "description": "Direct public http(s) file URLs."
+     }
+    },
+    "required": [
+     "urls"
+    ]
+   },
+   "route": "/v1/bulk-file-download",
+   "price_usd": "0.020000"
+  },
+  {
+   "name": "apify_store_tracker",
+   "title": "Apify Store Actor stats",
+   "description": "Look up how Actors are doing on the Apify Store, like \"how many users does this Actor have and what does it charge\". Returns users in the last 7, 30 and 90 days and in total, runs, rating, reviews, categories, pricing model and listed price. Use this for competitor research or tracking listings. Give either one search query (up to 10 Actors, sorted by relevance, popularity, newest or last update) or up to 5 named Actors (user/actor-name, link or id). Not for revenue or account data, and it does not run Actors. Read from Apify's public Store API; lookup only. Calls that find nothing are not charged. Example input: {\"search\":\"google trends\",\"limit\":10} Example output: {\"count\":1,\"actors\":[{\"rank\":1,\"fullName\":\"apify/google-trends-scraper\",\"title\":\"Google Trends Scraper\",\"usersTotal\":21647,\"users30Days\":3831,\"rating\":4.21,\"reviews\":33,\"pricingModel\":\"PAY_PER_EVENT\",\"primaryPriceUsd\":0.006}]} Price: $0.005 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "search": {
+      "type": "string",
+      "description": "One Store search query, e.g. \"google trends\"."
+     },
+     "actors": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 5,
+      "description": "Up to 5 Actors: user/actor-name, apify.com link or Actor id."
+     },
+     "sort_by": {
+      "type": "string",
+      "enum": [
+       "relevance",
+       "popularity",
+       "newest",
+       "lastUpdate"
+      ],
+      "description": "For search only (default relevance)."
+     },
+     "limit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "description": "Actors to return for a search (default 10)."
+     }
+    }
+   },
+   "route": "/v1/apify-store",
+   "price_usd": "0.005000"
+  },
+  {
+   "name": "wcag_quick_check",
+   "title": "WCAG Quick Check (automated)",
+   "description": "Run a quick accessibility check on one web page, like \"does this page have obvious WCAG problems\". Uses the open-source axe-core rules for WCAG 2.2 level A or AA at desktop and mobile widths and returns failing rules by impact (critical, serious, moderate, minor) with WCAG success criteria, example elements and fix links, plus the rules that need a human review. This is an automated check, not a manual audit: automated tools find only part of WCAG issues, so a clean result does not prove a page is accessible. Not for SEO checks (use seo_audit). One public URL per call. Blocked or failed pages are not charged. Example input: {\"url\":\"https://www.w3.org/WAI/demos/bad/before/home.html\"} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp; pay-per-call only: prepaid and pack credit are not accepted for this tool). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "One public page URL, e.g. https://example.com/."
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "A",
+       "AA"
+      ],
+      "description": "WCAG level (default AA)."
+     },
+     "viewports": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "desktop",
+        "mobile"
+       ]
+      },
+      "maxItems": 2,
+      "description": "Default both."
+     }
+    },
+    "required": [
+     "url"
+    ]
+   },
+   "route": "/v1/wcag-quick-check",
+   "price_usd": "0.010000"
   },
   {
    "name": "str_profit_calculator",
@@ -1002,139 +1256,15 @@
    "price_usd": "0.020000"
   },
   {
-   "name": "building_permits",
-   "title": "Canada building permits",
-   "description": "Find recently issued building permits in Canada, like \"new roof permits in Toronto in the last 30 days\" (leads for contractors, market research). Reads open city data from Toronto, Vancouver, Calgary and Montréal and returns permit number, issue date, work type, description, estimated value, address and the source licence. Optional keywords (e.g. roof, toiture). Up to 2 cities and 10 permits per call, issued in the last 1-90 days. Not for cities outside those four. Calls that find no permits are not charged. Example input: {\"cities\":[\"toronto\"],\"keywords\":[\"roof\"],\"issued_within_days\":30,\"limit\":10} Example output: {\"count\":1,\"permits\":[{\"permitNumber\":\"26 256914 BLD\",\"city\":\"Toronto\",\"province\":\"ON\",\"issuedDate\":\"2026-11-27\",\"workType\":\"Garage\",\"description\":\"Repair of the existing detached garage ...\",\"estimatedValue\":15000,\"currency\":\"CAD\",\"address\":\"32 AUGUSTA AVE, Toronto, ON\",\"sourceUrl\":\"https://open.toronto.ca/dataset/building-permits-active-permits/\",\"licence\":\"Open Government Licence – Toronto\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "cities": {
-      "type": "array",
-      "items": {
-       "type": "string",
-       "enum": [
-        "toronto",
-        "vancouver",
-        "calgary",
-        "montreal"
-       ]
-      },
-      "maxItems": 2,
-      "description": "Up to 2 of toronto, vancouver, calgary, montreal (default toronto)."
-     },
-     "keywords": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      },
-      "maxItems": 5,
-      "description": "Optional words to match in the permit description or work type."
-     },
-     "issued_within_days": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 90,
-      "description": "Look-back window in days (default 14)."
-     },
-     "min_value": {
-      "type": "integer",
-      "minimum": 0,
-      "description": "Optional minimum estimated value (CAD)."
-     },
-     "limit": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 10,
-      "description": "Permits to return (default 10)."
-     }
-    }
-   },
-   "route": "/v1/building-permits",
-   "price_usd": "0.010000"
-  },
-  {
-   "name": "public_tenders",
-   "title": "Public tenders search",
-   "description": "Find government contract and tender notices to bid on, like \"cleaning services tenders in Canada this month\". Reads official feeds from SAM.gov (US), CanadaBuys, TED (EU), SEAO (Québec), City of Toronto and Yukon and returns title, buyer, country, posted date, response deadline, codes (NAICS, UNSPSC, CPV), estimated value and the notice link. Up to 5 keywords and 10 notices per call, posted in the last 1-30 days. Not for company (non-government) RFPs or the tender documents themselves. Calls that find no notices are not charged. Example input: {\"keywords\":[\"software\"],\"posted_within_days\":7,\"limit\":10} Example output: {\"count\":1,\"notices\":[{\"noticeId\":\"835235-2026\",\"source\":\"ted\",\"sourceName\":\"TED (EU)\",\"title\":\"Norway – Framework agreement ...\",\"buyerCountry\":\"NO\",\"postedDate\":\"2026-12-01T00:00:00Z\",\"responseDeadline\":\"2027-02-01Z\",\"url\":\"https://ted.europa.eu/en/notice/-/detail/835235-2026\"}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "keywords": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      },
-      "minItems": 1,
-      "maxItems": 5,
-      "description": "Words to match in the notice, e.g. [\"software\"]."
-     },
-     "sources": {
-      "type": "array",
-      "items": {
-       "type": "string",
-       "enum": [
-        "sam",
-        "canadabuys",
-        "ted",
-        "seao",
-        "toronto",
-        "yukon"
-       ]
-      },
-      "description": "Feeds to search (default all six)."
-     },
-     "posted_within_days": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 30,
-      "description": "Look-back window in days (default 7)."
-     },
-     "limit": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 10,
-      "description": "Notices to return (default 10)."
-     }
-    },
-    "required": [
-     "keywords"
-    ]
-   },
-   "route": "/v1/public-tenders",
-   "price_usd": "0.010000"
-  },
-  {
-   "name": "pdf_ocr",
-   "title": "Scanned PDF OCR",
-   "description": "Read a scanned or image-only PDF with OCR, like \"get the text out of this scanned contract\". Returns markdown or plain text, pages processed, page count and mean OCR confidence. Use this when pdf_to_markdown comes back empty. Reads the first 1-3 pages per call, in up to 2 document languages (English, Spanish, French, German, Portuguese, Italian); pages that already have a text layer are read directly. Not for non-PDF images or long documents in one call. Empty or low-confidence results are not charged. One PDF per call. Example input: {\"url\":\"https://www.archives.gov/files/research/jfk/releases/docid-32112987.pdf\",\"max_pages\":3} Example output: {\"count\":1,\"pdf\":{\"url\":\"https://example.com/scan.pdf\",\"status\":\"partial\",\"pageCount\":36,\"pagesProcessed\":3,\"meanConfidence\":87,\"format\":\"markdown\",\"content\":\"SECRET ...\"}} Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "name": "website_clean_text",
+   "title": "Website to clean text (main content as markdown)",
+   "description": "Turn one public web page into clean, LLM-ready text, like \"give me the article at this URL as markdown without the menus and ads\". Fetches the page once and returns only the main content (headings, paragraphs, lists, tables, code) as markdown or plain text, plus title, description, author, published date, canonical URL, language, word count and a warning if the page contains hidden \"ignore previous instructions\" style text. Use this when an agent needs to read or quote an article, blog post, docs page or product page. Not for pages that need JavaScript to show their text (returned as js_required, not charged; use website_screenshot to see them), logins or paywalls, PDFs (use pdf_to_markdown), or crawling a whole site. One URL per call; up to 3 MB of HTML read; content capped at 100,000 characters (default 20,000). Billed only when at least 30 words of main text come back. Example input: {\"url\":\"https://example.com/blog/post\",\"format\":\"markdown\"} Example output: {\"count\":1,\"page\":{\"url\":\"https://example.com/blog/post\",\"title\":\"How we cut build times in half\",\"author\":\"Example Team\",\"publishedDate\":\"2026-11-20\",\"language\":\"en\",\"wordCount\":1240,\"content\":\"# How we cut build times in half\\n\\nLast quarter our CI took 22 minutes...\",\"truncated\":false}} Price: $0.005 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
      "url": {
       "type": "string",
-      "description": "Direct public URL of one PDF file."
-     },
-     "max_pages": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 3,
-      "description": "Pages to read from the start (default 3)."
-     },
-     "languages": {
-      "type": "array",
-      "items": {
-       "type": "string",
-       "enum": [
-        "eng",
-        "spa",
-        "fra",
-        "deu",
-        "por",
-        "ita"
-       ]
-      },
-      "maxItems": 2,
-      "description": "Document languages (default [\"eng\"])."
+      "description": "One public http(s) page URL."
      },
      "format": {
       "type": "string",
@@ -1142,118 +1272,177 @@
        "markdown",
        "text"
       ],
-      "description": "Default markdown."
+      "description": "markdown (default) or plain text."
+     },
+     "include_links": {
+      "type": "boolean",
+      "description": "Keep inline [text](url) links in the markdown and return a links list (default false)."
+     },
+     "max_chars": {
+      "type": "integer",
+      "minimum": 500,
+      "maximum": 100000,
+      "description": "Cap on returned content characters (default 20000)."
      }
     },
     "required": [
      "url"
     ]
    },
-   "route": "/v1/pdf-ocr",
-   "price_usd": "0.020000"
-  },
-  {
-   "name": "bulk_file_download",
-   "title": "Bulk file download (ZIP + SHA-256)",
-   "description": "Download several public files at once and get one ZIP with proof, like \"grab these 5 image and PDF links and give me the hashes\". Returns a ZIP (base64) and a per-file manifest with final URL, HTTP status, detected type, size and SHA-256. Use this to archive evidence, collect assets or verify files. Up to 5 URLs, 2 MB per file and 5 MB in total; internal-network and credential URLs are refused. Not for large media, whole websites or files behind a login. Calls that save no file are not charged. Example input: {\"urls\":[\"https://www.w3.org/Icons/w3c_home.png\"]} Example output: {\"count\":1,\"zip\":{\"contentType\":\"application/zip\",\"byteLength\":2010,\"zipBase64\":\"UEsDBBQ...\"},\"files\":[{\"index\":0,\"sourceUrl\":\"https://www.w3.org/Icons/w3c_home.png\",\"status\":\"saved\",\"saved\":true,\"httpStatus\":200,\"detectedMediaType\":\"png\",\"byteLength\":1848,\"sha256\":\"590608bf...\",\"zipEntryName\":\"w3c-72x48.png\"}]} Price: $0.02 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "urls": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      },
-      "minItems": 1,
-      "maxItems": 5,
-      "description": "Direct public http(s) file URLs."
-     }
-    },
-    "required": [
-     "urls"
-    ]
-   },
-   "route": "/v1/bulk-file-download",
-   "price_usd": "0.020000"
-  },
-  {
-   "name": "apify_store_tracker",
-   "title": "Apify Store Actor stats",
-   "description": "Look up how Actors are doing on the Apify Store, like \"how many users does this Actor have and what does it charge\". Returns users in the last 7, 30 and 90 days and in total, runs, rating, reviews, categories, pricing model and listed price. Use this for competitor research or tracking listings. Give either one search query (up to 10 Actors, sorted by relevance, popularity, newest or last update) or up to 5 named Actors (user/actor-name, link or id). Not for revenue or account data, and it does not run Actors. Read from Apify's public Store API; lookup only. Calls that find nothing are not charged. Example input: {\"search\":\"google trends\",\"limit\":10} Example output: {\"count\":1,\"actors\":[{\"rank\":1,\"fullName\":\"apify/google-trends-scraper\",\"title\":\"Google Trends Scraper\",\"usersTotal\":21647,\"users30Days\":3831,\"rating\":4.21,\"reviews\":33,\"pricingModel\":\"PAY_PER_EVENT\",\"primaryPriceUsd\":0.006}]} Price: $0.005 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
-   "inputSchema": {
-    "type": "object",
-    "properties": {
-     "search": {
-      "type": "string",
-      "description": "One Store search query, e.g. \"google trends\"."
-     },
-     "actors": {
-      "type": "array",
-      "items": {
-       "type": "string"
-      },
-      "maxItems": 5,
-      "description": "Up to 5 Actors: user/actor-name, apify.com link or Actor id."
-     },
-     "sort_by": {
-      "type": "string",
-      "enum": [
-       "relevance",
-       "popularity",
-       "newest",
-       "lastUpdate"
-      ],
-      "description": "For search only (default relevance)."
-     },
-     "limit": {
-      "type": "integer",
-      "minimum": 1,
-      "maximum": 10,
-      "description": "Actors to return for a search (default 10)."
-     }
-    }
-   },
-   "route": "/v1/apify-store",
+   "route": "/v1/website-clean-text",
    "price_usd": "0.005000"
   },
   {
-   "name": "wcag_quick_check",
-   "title": "WCAG Quick Check (automated)",
-   "description": "Run a quick accessibility check on one web page, like \"does this page have obvious WCAG problems\". Uses the open-source axe-core rules for WCAG 2.2 level A or AA at desktop and mobile widths and returns failing rules by impact (critical, serious, moderate, minor) with WCAG success criteria, example elements and fix links, plus the rules that need a human review. This is an automated check, not a manual audit: automated tools find only part of WCAG issues, so a clean result does not prove a page is accessible. Not for SEO checks (use seo_audit). One public URL per call. Blocked or failed pages are not charged. Example input: {\"url\":\"https://www.w3.org/WAI/demos/bad/before/home.html\"} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "name": "x402_check",
+   "title": "x402 payment setup check (pre-flight, never pays)",
+   "description": "Check whether a paid API endpoint's x402 payment setup will actually work before you or your agent pays it, like \"is the x402 paywall on this URL set up right?\". Calls the URL once without paying and grades the 402 challenge: 402 status, PAYMENT-REQUIRED header, x402 version, each payment option's network, asset (official USDC or not), amount and price in USD, pay-to address, timeout, the EIP-712 token name and version against the token's real on-chain values, Solana fee payer, and whether public facilitators (or the one you name) settle that scheme and network. Returns pass, warn or fail with a reason for each check. Use this when building or debugging an x402 endpoint, or before an agent pays an unknown one. Not for making payments (it never signs or pays), checking whether the paid result is any good, or non-x402 paywalls. One URL per call; optional JSON body up to 4 KB; no retries. Example input: {\"url\":\"https://api.example.com/v1/weather\"} Example output: {\"count\":1,\"check\":{\"url\":\"https://api.example.com/v1/weather\",\"status\":402,\"x402Version\":2,\"verdict\":\"fail\",\"options\":[{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"networkName\":\"Base\",\"assetSymbol\":\"USDC\",\"priceUsd\":0.01}],\"checks\":[{\"id\":\"accepts[0].eip712\",\"status\":\"fail\",\"detail\":\"extra.name is 'USDC' but the token's on-chain EIP-712 name is 'USD Coin'...\"}]}} Price: $0.005 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
    "inputSchema": {
     "type": "object",
     "properties": {
      "url": {
       "type": "string",
-      "description": "One public page URL, e.g. https://example.com/."
+      "description": "The x402-protected endpoint URL."
      },
-     "level": {
+     "method": {
       "type": "string",
       "enum": [
-       "A",
-       "AA"
+       "auto",
+       "GET",
+       "POST"
       ],
-      "description": "WCAG level (default AA)."
+      "description": "auto (default) tries GET, then POST {} if GET is not 402."
      },
-     "viewports": {
-      "type": "array",
-      "items": {
-       "type": "string",
-       "enum": [
-        "desktop",
-        "mobile"
-       ]
-      },
-      "maxItems": 2,
-      "description": "Default both."
+     "body": {
+      "type": "object",
+      "description": "Optional JSON body for the unpaid POST (up to 4 KB). Never includes a payment."
+     },
+     "facilitator_url": {
+      "type": "string",
+      "description": "Optional facilitator base URL to check (GET <url>/supported). Default: public PayAI and x402.org facilitators."
      }
     },
     "required": [
      "url"
     ]
    },
-   "route": "/v1/wcag-quick-check",
+   "route": "/v1/x402-check",
+   "price_usd": "0.005000"
+  },
+  {
+   "name": "citation_check",
+   "title": "Citation check (does this reference exist and match?)",
+   "description": "Check that references are real and correct, like \"do these 5 citations my agent wrote actually exist?\". For each reference it checks the DOI resolves at doi.org and compares the title, authors, year and journal you give with the official Crossref or OpenAlex record, then returns verified, mismatch (for example a real DOI that belongs to a different paper), not_found (likely fabricated or mistyped), with the matched record and retraction flag when known. Send DOIs, structured references, or plain reference strings. Use this when checking AI-written reports, papers, legal or medical drafts for made-up or garbled citations. Not for judging whether a source supports a claim (no AI reading of the paper), full-text access, or books and reports outside Crossref / OpenAlex (they may come back not_found). Up to 10 references per call. Billed only when at least one reference gets a verdict. Example input: {\"references\":[{\"doi\":\"10.1038/nature14539\",\"title\":\"Deep learning\",\"authors\":[\"LeCun\",\"Bengio\",\"Hinton\"],\"year\":2015}]} Example output: {\"count\":1,\"summary\":{\"verified\":1,\"mismatch\":0,\"not_found\":0},\"results\":[{\"verdict\":\"verified\",\"doiResolves\":true,\"fields\":{\"title\":\"match\",\"authors\":\"match\",\"year\":\"match\"},\"record\":{\"doi\":\"10.1038/nature14539\",\"title\":\"Deep learning\",\"year\":2015,\"journal\":\"Nature\",\"source\":\"crossref\"}}]} Price: $0.01 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "references": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "Up to 10 references: a DOI or reference string, or an object.",
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "object",
+         "properties": {
+          "doi": {
+           "type": "string"
+          },
+          "title": {
+           "type": "string"
+          },
+          "authors": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "year": {
+           "type": "integer"
+          },
+          "journal": {
+           "type": "string"
+          }
+         }
+        }
+       ]
+      }
+     }
+    },
+    "required": [
+     "references"
+    ]
+   },
+   "route": "/v1/citation-check",
    "price_usd": "0.010000"
+  },
+  {
+   "name": "cloud_price_compare",
+   "title": "Cloud price compare (AWS EC2 vs Azure VM)",
+   "description": "Compare the price of the same virtual machine on AWS and Azure, like \"is m6i.large cheaper than the Azure equivalent in us-east-1?\" or \"cheapest 4 vCPU / 16 GiB Linux VM on AWS vs Azure in Frankfurt\". Send an AWS instance type, an Azure size, or a vCPU + memory spec, plus a region and OS; it reads the live public price lists of both clouds and returns the matched machine on each side with hourly and monthly on-demand price, up to 3 cheaper or similar alternatives, which cloud is cheaper and by how much. Billed only when both clouds return a price. Use this when sizing or budgeting a server, or checking a migration. Not for reserved instances, savings plans or spot, disks, bandwidth, databases or other managed services, Google Cloud, or a full bill estimate. One spec and one region pair per call (21 regions, Linux or Windows). Example input: {\"region\":\"us-east-1\",\"vcpu\":2,\"memory_gib\":8} Example output: {\"count\":1,\"comparison\":{\"region\":{\"aws\":\"us-east-1\",\"azure\":\"eastus\"},\"os\":\"linux\",\"aws\":{\"instanceType\":\"m7a.large\",\"vcpu\":2,\"memoryGib\":8,\"hourlyUsd\":0.1159,\"monthlyUsd\":84.61},\"azure\":{\"size\":\"Standard_D2as_v5\",\"vcpu\":2,\"memoryGib\":8,\"hourlyUsd\":0.086,\"monthlyUsd\":62.78},\"cheaper\":\"azure\",\"savingsPct\":25.8}} Price: $0.03 per successful call (x402 USDC on eip155:8453 or solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp, or prepaid credits). Failed or empty calls are never charged.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "region": {
+      "type": "string",
+      "description": "AWS region code (us-east-1) or Azure region (eastus); the nearest region on the other cloud is used."
+     },
+     "os": {
+      "type": "string",
+      "enum": [
+       "linux",
+       "windows"
+      ],
+      "description": "Default linux."
+     },
+     "aws_instance": {
+      "type": "string",
+      "description": "AWS instance type, e.g. m6i.large."
+     },
+     "azure_size": {
+      "type": "string",
+      "description": "Azure VM size, e.g. Standard_D2s_v5."
+     },
+     "vcpu": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 448,
+      "description": "vCPU count (with memory_gib) when no instance is named."
+     },
+     "memory_gib": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 24576,
+      "description": "Memory in GiB."
+     },
+     "arch": {
+      "type": "string",
+      "enum": [
+       "x86",
+       "arm64"
+      ],
+      "description": "CPU architecture for spec matching (default x86)."
+     },
+     "hours_per_month": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 744,
+      "description": "Default 730."
+     },
+     "include_burstable": {
+      "type": "boolean",
+      "description": "Also match burstable types (AWS t*, Azure B). Default false."
+     }
+    },
+    "required": [
+     "region"
+    ]
+   },
+   "route": "/v1/cloud-price-compare",
+   "price_usd": "0.030000"
   }
  ]
 }

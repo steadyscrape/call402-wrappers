@@ -37,6 +37,10 @@ EXPECTED = {
     "bulk_file_download": ("/v1/bulk-file-download", "0.020000"),
     "apify_store_tracker": ("/v1/apify-store", "0.005000"),
     "wcag_quick_check": ("/v1/wcag-quick-check", "0.010000"),
+    "website_clean_text": ("/v1/website-clean-text", "0.005000"),
+    "x402_check": ("/v1/x402-check", "0.005000"),
+    "citation_check": ("/v1/citation-check", "0.010000"),
+    "cloud_price_compare": ("/v1/cloud-price-compare", "0.030000"),
 }
 
 PR = {
@@ -78,12 +82,12 @@ def client(api, signer=None):
     return Call402Client(payment_signer=signer, http_client=httpx.Client(transport=httpx.MockTransport(api)))
 
 
-def test_catalog_has_the_28_live_tools_with_routes_and_prices():
+def test_catalog_has_the_32_live_tools_with_routes_and_prices():
     cat = {t["name"]: (t["route"], t["price_usd"]) for t in load_catalog()}
     assert cat == EXPECTED
 
 
-def test_tool_list_builds_all_28():
+def test_tool_list_builds_all_32():
     tools = get_call402_tools()
     assert sorted(t.name for t in tools) == sorted(EXPECTED)
 
