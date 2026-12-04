@@ -4,6 +4,8 @@ CrewAI tools for [Call402](https://call402.dev), the pay-per-call API by SteadyS
 
 ## Install
 
+Free $5 starter credit, no card -- claim at call402.dev/pricing.
+
 ```bash
 pip install crewai-call402
 pip install "x402[evm]==2.29.0"                                # only if you want the tool to pay
