@@ -19,6 +19,8 @@ Call402 charges per successful call in USDC on Base (`eip155:8453`) using x402 v
 
 ## Worked example
 
+**Full example:** a small research agent that hires five Call402 tools on one company, prints each signed receipt and the running spend against prices.json: [langchain_research_agent.py](https://github.com/steadyscrape/call402-mcp/blob/main/examples/langchain_research_agent.py) ([all examples](https://github.com/steadyscrape/call402-mcp/tree/main/examples)).
+
 ```python
 # pip install "x402[evm]==2.29.0"   (tested; your wallet, your key, never ours)
 import os
