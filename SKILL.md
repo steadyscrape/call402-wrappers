@@ -55,6 +55,8 @@ Python packages in this repo (`langchain-call402`, `crewai-call402`) wrap the sa
 
 ## The 32 tools
 
+The live Call402 catalogue is 59 tools + 3 plans, and it includes `facebook_ads_library`. The list below is a 2026-12-02 snapshot of 32 tools.
+
 Snapshot from `GET /v1/tools` and `GET /v1/pricing` on 2026-12-02. Refresh those URLs for current prices and full input schemas.
 
 | Tool | Route | Price (successful call) | Required input |

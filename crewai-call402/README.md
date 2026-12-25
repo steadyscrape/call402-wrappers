@@ -4,7 +4,7 @@ CrewAI tools for [Call402](https://call402.dev), the pay-per-call API by SteadyS
 
 ## Install
 
-Free $5 starter credit, no card -- claim at call402.dev/pricing.
+Free $1 starter credit, no card -- claim at call402.dev/pricing.
 
 ```bash
 pip install crewai-call402
@@ -63,6 +63,8 @@ print(Crew(agents=[analyst], tasks=[task]).kickoff())   # $0.01 + $0.02 if both 
 Each tool's `args_schema` is a Pydantic model built from the tool's live JSON `inputSchema`. `tool.run(...)` returns the JSON result as a string. Without a signer, `run` raises `Call402PaymentRequired` (`.status == 402`, `.charged is False`, `.payment_required` holds the requirements). Other non-2xx answers raise `Call402Error`.
 
 ## The 32 tools
+
+The live Call402 catalogue is 59 tools + 3 plans, and it includes `facebook_ads_library`. The table below is the 32 tools this package shipped on 2026-12-02; pass `live_catalog=True` to read the live catalogue at runtime.
 
 Read from `https://api.call402.dev/v1/tools` and `/v1/pricing` on 2026-12-02. The package ships this list as `catalog.json`; pass `live_catalog=True` to read it from the API at runtime instead.
 
